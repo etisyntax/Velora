@@ -1,0 +1,77 @@
+import { useEffect, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+
+export default function SignIn() {
+  const auth = useAuth()
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const next = params.get('next') || '/account'
+  const [mode, setMode] = useState('in')
+  const [form, setForm] = useState({ first: '', last: '', email: '', password: '' })
+  const [msg, setMsg] = useState(null)
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    if (auth.user) navigate(next, { replace: true })
+  }, [auth.user]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const up = mode === 'up'
+  const change = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
+
+  async function submit(e) {
+    e.preventDefault()
+    setBusy(true)
+    setMsg(null)
+    if (up) {
+      const { data, error } = await auth.signUp(form.email, form.password, `${form.first} ${form.last}`.trim())
+      if (error) setMsg({ ok: false, text: error.message })
+      else if (!data.session) setMsg({ ok: true, text: 'Check your email to confirm your account, then sign in.' })
+    } else {
+      const { error } = await auth.signIn(form.email, form.password)
+      if (error) setMsg({ ok: false, text: 'Email or password is incorrect.' })
+    }
+    setBusy(false)
+  }
+
+  async function forgot() {
+    if (!form.email) return setMsg({ ok: false, text: 'Enter your email above first.' })
+    const { error } = await auth.resetPassword(form.email)
+    setMsg(error ? { ok: false, text: error.message } : { ok: true, text: 'If that email has an account, a reset link is on its way.' })
+  }
+
+  const tab = (on) => `h-[52px] flex-1 text-[13px] font-semibold uppercase tracking-[0.12em] ${on ? 'shadow-[inset_0_-2px_0_#111]' : 'text-muted'}`
+
+  return (
+    <div className="flex justify-center px-6 pb-10 pt-16 md:pt-[72px]">
+      <div className="w-full max-w-[440px]">
+        <h1 className="display text-center text-5xl leading-[0.95]">{up ? 'Join VELORA' : 'Welcome back'}</h1>
+        <p className="mb-8 mt-3.5 text-center text-[15px] text-body">
+          {up ? 'Create an account to save pieces and track every order.' : 'Sign in to see your orders and saved pieces.'}
+        </p>
+        <div className="mb-7 flex border-b border-line" role="tablist">
+          <button role="tab" aria-selected={!up} className={tab(!up)} onClick={() => { setMode('in'); setMsg(null) }}>Sign in</button>
+          <button role="tab" aria-selected={up} className={tab(up)} onClick={() => { setMode('up'); setMsg(null) }}>Create account</button>
+        </div>
+        <form onSubmit={submit} className="flex flex-col gap-4">
+          {up && (
+            <div className="grid grid-cols-2 gap-3">
+              <label className="label">First name<input className="field font-normal" required value={form.first} onChange={change('first')} autoComplete="given-name" /></label>
+              <label className="label">Last name<input className="field font-normal" required value={form.last} onChange={change('last')} autoComplete="family-name" /></label>
+            </div>
+          )}
+          <label className="label">Email address<input className="field font-normal" type="email" required value={form.email} onChange={change('email')} autoComplete="email" placeholder="you@example.com" /></label>
+          <label className="label">Password<input className="field font-normal" type="password" required minLength={8} value={form.password} onChange={change('password')} autoComplete={up ? 'new-password' : 'current-password'} placeholder="At least 8 characters" /></label>
+          {!up && (
+            <div className="text-right text-sm">
+              <button type="button" onClick={forgot} className="underline">Forgot password?</button>
+            </div>
+          )}
+          {msg && <p className={`text-sm font-semibold ${msg.ok ? 'text-ok' : 'text-accent'}`} role="status">{msg.text}</p>}
+          <button className="btn mt-2 min-h-[52px]" disabled={busy}>{busy ? 'Please wait…' : up ? 'Create account' : 'Sign in'}</button>
+        </form>
+        <p className="mt-7 text-center text-[13px] text-muted">Signing in lets you track orders, save your wishlist and check out faster.</p>
+      </div>
+    </div>
+  )
+}

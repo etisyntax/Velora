@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111111;
+  --color-paper: #FAFAF8;
+  --color-stone: #E9E6E1;
+  --color-line: #E2DED8;
+  --color-field: #CFCAC2;
+  --color-muted: #6B655D;
+  --color-body: #3D3934;
+  --color-accent: #8A2B1E;
+  --color-ok: #2F5D3A;
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-sans: "Inter Tight", system-ui, sans-serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  a { @apply transition-colors; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1360px] px-5 md:px-10; }
+  .display { @apply font-display font-extrabold uppercase tracking-tight; }
+  .kicker { @apply text-xs font-semibold uppercase tracking-[0.14em]; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center bg-ink px-7 text-[13px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-accent disabled:bg-field disabled:text-body; }
+  .btn-ghost { @apply inline-flex min-h-12 items-center justify-center border border-ink px-7 text-[13px] font-semibold uppercase tracking-[0.1em] transition-colors hover:bg-ink hover:text-white; }
+  .field { @apply h-12 w-full border border-field bg-white px-3.5 text-[15px] outline-none focus:border-ink; }
+  .label { @apply flex flex-col gap-1.5 text-[13px] font-semibold; }
+}
