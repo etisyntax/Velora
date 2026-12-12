@@ -29,7 +29,7 @@ function Timeline({ order }) {
 }
 
 export default function Account() {
-  const { user, profile, loading, signOut } = useAuth()
+  const { user, profile, isAdmin, loading, signOut } = useAuth()
   const [orders, setOrders] = useState(null)
 
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function Account() {
   if (loading) return <div className="wrap py-24 text-muted">Loading…</div>
   if (!user) return <Navigate to="/signin?next=/account" replace />
 
-  const firstName = (profile?.full_name || '').split(' ')[0]
+  const firstName = (profile?.full_name || user?.user_metadata?.full_name || '').split(' ')[0]
   const active = (orders || []).find((o) => !['delivered', 'cancelled'].includes(o.status))
   const past = (orders || []).filter((o) => o !== active)
 
@@ -56,6 +56,7 @@ export default function Account() {
 
       <div className="mt-10 flex flex-wrap gap-14">
         <nav className="flex w-full flex-row flex-wrap gap-0.5 md:w-56 md:flex-col" aria-label="Account">
+          {isAdmin && <Link to="/admin" className="flex min-h-11 items-center border border-ink px-3.5 text-[15px] font-semibold hover:bg-ink hover:text-white">Admin dashboard</Link>}
           <Link to="/account" className="flex min-h-11 items-center bg-ink px-3.5 text-[15px] text-white">Orders</Link>
           <Link to="/wishlist" className="flex min-h-11 items-center px-3.5 text-[15px] hover:text-accent">Wishlist</Link>
           <button onClick={signOut} className="flex min-h-11 items-center px-3.5 text-left text-[15px] text-muted hover:text-accent">Sign out</button>

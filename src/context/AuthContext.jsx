@@ -25,11 +25,12 @@ export function AuthProvider({ children }) {
     let cancelled = false
     supabase
       .from('profiles')
-      .select('id, full_name, phone, email, role')
+      .select('*')
       .eq('id', userId)
       .maybeSingle()
-      .then(({ data }) => {
+      .then(({ data, error }) => {
         if (cancelled) return
+        if (error) console.warn('Could not load profile:', error.message)
         setProfile(data)
         setProfileFor(userId)
       })
