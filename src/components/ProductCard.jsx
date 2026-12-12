@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useWishlist } from '../context/WishlistContext'
-import { colourList, coverImage, naira, totalStock } from '../lib/store'
+import { colourList, naira, totalStock } from '../lib/store'
+import Reveal from './Reveal'
 
 export function ImageSlot({ src, alt, label = 'Product photo', className = '', dark = false }) {
   if (src) return <img src={src} alt={alt} loading="lazy" className={`h-full w-full object-cover ${className}`} />
@@ -40,7 +41,8 @@ export function HeartButton({ productId, className = '' }) {
   )
 }
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, index = 0 }) {
+  const imgs = [...(product.images || [])].sort((a, b) => a.sort_order - b.sort_order)
   const colours = colourList(product.variants)
   const stock = totalStock(product.variants)
   const onSale = product.compare_at_price && product.compare_at_price > product.price
@@ -58,10 +60,18 @@ export default function ProductCard({ product }) {
   else if (product.is_new) tag = <span className="bg-white px-2.5 py-1.5">New</span>
 
   return (
-    <div className="relative">
+    <Reveal className="relative" delay={(index % 4) * 90}>
       <Link to={`/product/${product.slug}`} className="group flex flex-col gap-3">
-        <div className="aspect-[3/4] overflow-hidden">
-          <ImageSlot src={coverImage(product)} alt={product.name} className={`transition-transform duration-500 group-hover:scale-[1.03] ${stock === 0 ? 'opacity-60' : ''}`} />
+        <div className="relative aspect-[3/4] overflow-hidden bg-stone">
+          <ImageSlot src={imgs[0]?.url} alt={product.name} className={`transition-transform duration-700 ease-out group-hover:scale-[1.04] ${stock === 0 ? 'opacity-60' : ''}`} />
+          {imgs[1] && (
+            <img src={imgs[1].url} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+          )}
+          {stock > 0 && (
+            <span className="absolute inset-x-3 bottom-3 translate-y-3 bg-paper/95 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.12em] opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              View sizes
+            </span>
+          )}
         </div>
         <div>
           <div className="text-[15px] font-semibold group-hover:text-accent">{product.name}</div>
@@ -81,8 +91,8 @@ export default function ProductCard({ product }) {
         </div>
       </Link>
       {tag && <div className="absolute left-3 top-3 text-[11px] font-semibold uppercase tracking-[0.1em]">{tag}</div>}
-      <HeartButton productId={product.id} className="absolute right-3 top-3" />
-    </div>
+      <HeartButton productId={product.id} className="absolute right-3 top-3 transition-transform hover:scale-110" />
+    </Reveal>
   )
 }
 

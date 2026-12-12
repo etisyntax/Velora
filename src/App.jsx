@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
@@ -8,6 +9,16 @@ import Wishlist from './pages/Wishlist'
 import SignIn from './pages/SignIn'
 import Account from './pages/Account'
 import Checkout from './pages/Checkout'
+
+// The admin is loaded only when someone opens it, so shoppers never download it
+const AdminLayout = lazy(() => import('./admin/AdminLayout'))
+const Overview = lazy(() => import('./admin/Overview'))
+const AdminProducts = lazy(() => import('./admin/Products'))
+const ProductEdit = lazy(() => import('./admin/ProductEdit'))
+const AdminOrders = lazy(() => import('./admin/Orders'))
+const Customers = lazy(() => import('./admin/Customers'))
+const Discounts = lazy(() => import('./admin/Discounts'))
+const Homepage = lazy(() => import('./admin/Homepage'))
 
 function NotFound() {
   return (
@@ -21,18 +32,29 @@ function NotFound() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="shop" element={<Shop />} />
-        <Route path="product/:slug" element={<Product />} />
-        <Route path="bag" element={<Bag />} />
-        <Route path="wishlist" element={<Wishlist />} />
-        <Route path="signin" element={<SignIn />} />
-        <Route path="account" element={<Account />} />
-        <Route path="checkout" element={<Checkout />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <Suspense fallback={<div className="p-10 text-muted">Loading…</div>}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="shop" element={<Shop />} />
+          <Route path="product/:slug" element={<Product />} />
+          <Route path="bag" element={<Bag />} />
+          <Route path="wishlist" element={<Wishlist />} />
+          <Route path="signin" element={<SignIn />} />
+          <Route path="account" element={<Account />} />
+          <Route path="checkout" element={<Checkout />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+        <Route path="admin" element={<AdminLayout />}>
+          <Route index element={<Overview />} />
+          <Route path="orders" element={<AdminOrders />} />
+          <Route path="products" element={<AdminProducts />} />
+          <Route path="products/:id" element={<ProductEdit />} />
+          <Route path="customers" element={<Customers />} />
+          <Route path="discounts" element={<Discounts />} />
+          <Route path="homepage" element={<Homepage />} />
+        </Route>
+      </Routes>
+    </Suspense>
   )
 }

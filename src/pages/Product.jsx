@@ -91,6 +91,7 @@ export default function Product() {
       stock: selected.stock,
     })
     setAdded(true)
+    cart.openDrawer()
   }
 
   return (
@@ -103,7 +104,7 @@ export default function Product() {
         )}
       </div>
 
-      <section className="wrap flex flex-wrap gap-14 pt-6">
+      <section className="wrap rise flex flex-wrap gap-14 pt-6">
         {/* Gallery */}
         <div className="flex min-w-0 flex-[999_1_560px] flex-col-reverse gap-4 md:flex-row">
           {images.length > 1 && (
@@ -120,8 +121,8 @@ export default function Product() {
               ))}
             </div>
           )}
-          <div className="relative aspect-[4/5] min-w-0 flex-1">
-            <ImageSlot src={images[imageIndex]?.url} alt={product.name} label="Product photo" />
+          <div className="relative aspect-[4/5] min-w-0 flex-1 overflow-hidden">
+            <div key={imageIndex} className="page h-full w-full"><ImageSlot src={images[imageIndex]?.url} alt={product.name} label="Product photo" /></div>
             {images.length > 1 && (
               <div className="absolute bottom-4 right-4 bg-white px-3 py-2 text-xs font-semibold">
                 {imageIndex + 1} / {images.length}
@@ -271,7 +272,7 @@ export default function Product() {
         <section className="wrap pt-24">
           <h2 className="display mb-7 text-3xl md:text-4xl">You may also like</h2>
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-6">
-            {related.map((p) => <ProductCard key={p.id} product={p} />)}
+            {related.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
           </div>
         </section>
       )}

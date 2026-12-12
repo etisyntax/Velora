@@ -13,9 +13,19 @@ A premium fashion online store for young adults: clothing, footwear and accessor
 - Customer accounts, wishlist saved across devices, and order tracking timeline
 - Reviews limited to verified buyers
 
+- Motion throughout: scroll reveals, sticky header, slide out bag, image swap on hover
+
+**Admin dashboard (built)**
+- Role based access: admins sign in through the normal form and land in the dashboard
+- Overview with revenue, orders, average order, weekly revenue chart, top sellers and low stock alerts
+- Products with image upload, colours, sizes and a stock grid per variant
+- Orders with delivery status updates that customers see in their tracking timeline
+- Discount codes with limits, dates and first order rules
+- Customers with order counts and spend
+- Homepage banners with scheduling, promo strip and featured products
+
 **Coming next**
-- Checkout with Paystack (test mode), order creation and payment verification
-- Admin dashboard: analytics, products and variant stock, orders, customers, discounts, homepage content
+- Checkout with Paystack (test mode), order creation, stock holding and payment verification
 
 ## Tech stack
 

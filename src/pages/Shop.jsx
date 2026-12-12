@@ -185,7 +185,7 @@ export default function Shop() {
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 xl:grid-cols-3">
             {products === null
               ? Array.from({ length: 6 }, (_, i) => <CardSkeleton key={i} />)
-              : results.slice(0, shown).map((p) => <ProductCard key={p.id} product={p} />)}
+              : results.slice(0, shown).map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
           </div>
           {products && results.length === 0 && (
             <div className="py-16 text-center">

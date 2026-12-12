@@ -4,6 +4,7 @@ import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useAuth } from '../context/AuthContext'
 import { naira, FREE_DELIVERY_OVER } from '../lib/store'
+import BagDrawer from './BagDrawer'
 
 const NAV = [
   { to: '/shop?new=1', label: 'New in' },
@@ -17,17 +18,33 @@ const NAV = [
 function Header() {
   const { count } = useCart()
   const wishlist = useWishlist()
-  const { user } = useAuth()
+  const { user, isAdmin } = useAuth()
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
-
-  useEffect(() => setOpen(false), [location])
-
   const current = location.pathname + location.search
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Close the mobile menu after navigating
+  const [lastPath, setLastPath] = useState(current)
+  if (lastPath !== current) {
+    setLastPath(current)
+    setOpen(false)
+  }
+
   return (
-    <header className="border-b border-line bg-paper">
-      <div className="wrap flex min-h-[72px] items-center justify-between gap-4">
+    <header
+      className={`sticky top-0 z-40 border-b transition-all duration-300 ${
+        scrolled ? 'border-line bg-paper/90 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md' : 'border-line bg-paper'
+      }`}
+    >
+      <div className={`wrap flex items-center justify-between gap-4 transition-all duration-300 ${scrolled ? 'min-h-[60px]' : 'min-h-[72px]'}`}>
         <button
           className="flex h-11 w-11 items-center justify-center lg:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
@@ -44,18 +61,29 @@ function Header() {
             <Link
               key={n.label}
               to={n.to}
-              className={`${n.accent ? 'text-accent' : 'hover:text-accent'} ${current === n.to ? 'border-b border-ink' : ''}`}
+              className={`relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300 ${
+                current === n.to ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'
+              } ${n.accent ? 'text-accent' : ''}`}
             >
               {n.label}
             </Link>
           ))}
         </nav>
 
-        <Link to="/" className="display text-2xl font-black tracking-[0.32em] md:text-[28px]" aria-label="VELORA home">
+        <Link
+          to="/"
+          className={`display font-black tracking-[0.32em] transition-all duration-300 ${scrolled ? 'text-xl md:text-2xl' : 'text-2xl md:text-[28px]'}`}
+          aria-label="VELORA home"
+        >
           VELORA
         </Link>
 
         <div className="flex items-center gap-5 text-sm font-medium">
+          {isAdmin && (
+            <Link to="/admin" className="hidden bg-ink px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-white hover:bg-accent sm:inline">
+              Admin
+            </Link>
+          )}
           <NavLink to={user ? '/account' : '/signin'} className="hidden hover:text-accent sm:inline">
             Account
           </NavLink>
@@ -63,13 +91,13 @@ function Header() {
             Wishlist ({wishlist.count})
           </NavLink>
           <NavLink to="/bag" className="hover:text-accent">
-            Bag ({count})
+            Bag (<span key={count} className="inline-block animate-[rise_.4s_ease]">{count}</span>)
           </NavLink>
         </div>
       </div>
 
       {open && (
-        <nav className="wrap flex flex-col border-t border-line py-3 lg:hidden" aria-label="Mobile">
+        <nav className="wrap flex flex-col border-t border-line bg-paper py-3 lg:hidden" aria-label="Mobile">
           {NAV.map((n) => (
             <Link key={n.label} to={n.to} className={`py-3 text-base ${n.accent ? 'text-accent' : ''}`}>
               {n.label}
@@ -77,6 +105,7 @@ function Header() {
           ))}
           <Link to={user ? '/account' : '/signin'} className="py-3 text-base">Account</Link>
           <Link to="/wishlist" className="py-3 text-base">Wishlist ({wishlist.count})</Link>
+          {isAdmin && <Link to="/admin" className="py-3 text-base font-semibold">Admin dashboard</Link>}
         </nav>
       )}
     </header>
@@ -85,36 +114,46 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className="mt-24 border-t border-line">
+    <footer className="mt-28 bg-ink text-white">
+      <div className="overflow-hidden border-b border-white/10 py-10">
+        <div className="marquee flex w-max gap-16 whitespace-nowrap">
+          {Array.from({ length: 2 }, (_, k) => (
+            <div key={k} className="display flex gap-16 text-6xl font-black text-white/90 md:text-8xl" aria-hidden={k === 1}>
+              <span>VELORA</span><span className="text-white/25">Winter 26</span>
+              <span>VELORA</span><span className="text-white/25">Quiet Hours</span>
+              <span>VELORA</span><span className="text-white/25">Made to move</span>
+            </div>
+          ))}
+        </div>
+      </div>
       <div className="wrap flex flex-wrap justify-between gap-12 pb-10 pt-16">
         <div className="max-w-md flex-1 basis-80">
-          <div className="display text-2xl font-black tracking-[0.32em]">VELORA</div>
-          <p className="mt-4 text-[15px] leading-relaxed text-body">
+          <p className="text-[15px] leading-relaxed text-[#CFCAC2]">
             New drops, early access to sales and the occasional good playlist.
           </p>
           <form className="mt-5 flex" onSubmit={(e) => e.preventDefault()}>
             <label htmlFor="newsletter" className="sr-only">Email address</label>
-            <input id="newsletter" type="email" placeholder="Email address" className="field min-w-0 flex-1 border-ink border-r-0" />
-            <button className="btn">Join</button>
+            <input id="newsletter" type="email" placeholder="Email address" className="h-12 min-w-0 flex-1 border border-white/30 bg-transparent px-3.5 text-[15px] text-white outline-none placeholder:text-white/50 focus:border-white" />
+            <button className="btn bg-white text-ink hover:text-white">Join</button>
           </form>
         </div>
         <div className="flex flex-wrap gap-14 text-sm">
           <div className="flex flex-col gap-3">
-            <span className="kicker">Shop</span>
-            <Link to="/shop?new=1">New in</Link>
-            <Link to="/shop?gender=women">Women</Link>
-            <Link to="/shop?gender=men">Men</Link>
-            <Link to="/shop?sale=1">Sale</Link>
+            <span className="kicker text-white/60">Shop</span>
+            <Link to="/shop?new=1" className="hover:text-white/70">New in</Link>
+            <Link to="/shop?gender=women" className="hover:text-white/70">Women</Link>
+            <Link to="/shop?gender=men" className="hover:text-white/70">Men</Link>
+            <Link to="/shop?sale=1" className="hover:text-white/70">Sale</Link>
           </div>
           <div className="flex flex-col gap-3">
-            <span className="kicker">Help</span>
-            <Link to="/account">Track an order</Link>
-            <Link to="/account">Returns</Link>
-            <a href="mailto:hello@velora.ng">Contact us</a>
+            <span className="kicker text-white/60">Help</span>
+            <Link to="/account" className="hover:text-white/70">Track an order</Link>
+            <Link to="/account" className="hover:text-white/70">Returns</Link>
+            <a href="mailto:hello@velora.ng" className="hover:text-white/70">Contact us</a>
           </div>
         </div>
       </div>
-      <div className="wrap pb-8 text-[13px] text-muted">© {new Date().getFullYear()} VELORA. All rights reserved.</div>
+      <div className="wrap pb-8 text-[13px] text-white/50">© 2026 VELORA. All rights reserved.</div>
     </footer>
   )
 }
@@ -129,10 +168,11 @@ export default function Layout() {
         Free delivery on orders over {naira(FREE_DELIVERY_OVER)} · Easy returns within 14 days
       </div>
       <Header />
-      <main className="flex-1">
+      <main key={pathname} className="page flex-1">
         <Outlet />
       </main>
       <Footer />
+      <BagDrawer />
     </div>
   )
 }

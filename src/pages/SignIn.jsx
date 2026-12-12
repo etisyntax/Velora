@@ -6,15 +6,17 @@ export default function SignIn() {
   const auth = useAuth()
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const next = params.get('next') || '/account'
   const [mode, setMode] = useState('in')
   const [form, setForm] = useState({ first: '', last: '', email: '', password: '' })
   const [msg, setMsg] = useState(null)
   const [busy, setBusy] = useState(false)
 
+  // Once signed in: admins go to the dashboard, customers to their account
   useEffect(() => {
-    if (auth.user) navigate(next, { replace: true })
-  }, [auth.user]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (auth.ready && auth.user) {
+      navigate(params.get('next') || (auth.isAdmin ? '/admin' : '/account'), { replace: true })
+    }
+  }, [auth.ready, auth.user, auth.isAdmin]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const up = mode === 'up'
   const change = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))

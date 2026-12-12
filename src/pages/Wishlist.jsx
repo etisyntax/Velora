@@ -38,7 +38,7 @@ export default function Wishlist() {
       <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
         {products === null
           ? Array.from({ length: 4 }, (_, i) => <CardSkeleton key={i} />)
-          : saved.map((p) => <ProductCard key={p.id} product={p} />)}
+          : saved.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
       </div>
       {products && saved.length === 0 && (
         <p className="py-10 text-muted">Nothing saved yet. Tap the heart on any piece to keep it here.</p>

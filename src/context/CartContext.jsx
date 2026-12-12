@@ -15,6 +15,7 @@ function load() {
 
 export function CartProvider({ children }) {
   const [state, setState] = useState(load)
+  const [drawerOpen, setDrawerOpen] = useState(false)
 
   useEffect(() => {
     try {
@@ -34,6 +35,9 @@ export function CartProvider({ children }) {
       count,
       subtotal,
       code: state.code,
+      drawerOpen,
+      openDrawer: () => setDrawerOpen(true),
+      closeDrawer: () => setDrawerOpen(false),
       add(item, quantity = 1) {
         setState((s) => {
           const found = s.items.find((i) => i.variantId === item.variantId)
@@ -77,7 +81,7 @@ export function CartProvider({ children }) {
         setState({ items: [], code: null })
       },
     }
-  }, [state])
+  }, [state, drawerOpen])
 
   return <CartContext.Provider value={api}>{children}</CartContext.Provider>
 }

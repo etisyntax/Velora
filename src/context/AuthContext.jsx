@@ -6,6 +6,7 @@ const AuthContext = createContext(null)
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
   const [profile, setProfile] = useState(null)
+  const [profileFor, setProfileFor] = useState(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -18,29 +19,43 @@ export function AuthProvider({ children }) {
   }, [])
 
   // Load the profile row (name, phone, role) whenever the user changes
+  const userId = session?.user?.id ?? null
   useEffect(() => {
-    const id = session?.user?.id
-    if (!id) {
-      setProfile(null)
-      return
-    }
+    if (!userId) return
+    let cancelled = false
     supabase
       .from('profiles')
-      .select('id, full_name, phone, role')
-      .eq('id', id)
+      .select('id, full_name, phone, email, role')
+      .eq('id', userId)
       .maybeSingle()
-      .then(({ data }) => setProfile(data))
-  }, [session?.user?.id])
+      .then(({ data }) => {
+        if (cancelled) return
+        setProfile(data)
+        setProfileFor(userId)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [userId])
+
+  const currentProfile = userId && profileFor === userId ? profile : null
+  // ready = we know who the visitor is, and their role if signed in
+  const ready = !loading && (!userId || profileFor === userId)
 
   const value = {
     session,
     user: session?.user ?? null,
-    profile,
-    isAdmin: profile?.role === 'admin',
+    profile: currentProfile,
+    isAdmin: currentProfile?.role === 'admin',
     loading,
+    ready,
     signIn: (email, password) => supabase.auth.signInWithPassword({ email, password }),
     signUp: (email, password, fullName) =>
-      supabase.auth.signUp({ email, password, options: { data: { full_name: fullName } } }),
+      supabase.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: fullName }, emailRedirectTo: window.location.origin + '/account' },
+      }),
     signOut: () => supabase.auth.signOut(),
     resetPassword: (email) =>
       supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/account' }),
