@@ -85,8 +85,11 @@ function Header() {
             </Link>
           )}
           <NavLink to={user ? '/account' : '/signin'} className="hidden hover:text-accent sm:inline">
-            Account
+            {user ? 'Account' : 'Sign in'}
           </NavLink>
+          <Link to={user ? '/account' : '/signin'} aria-label={user ? 'Account' : 'Sign in'} className="flex h-11 w-9 items-center justify-center sm:hidden">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+          </Link>
           <NavLink to="/wishlist" className="hidden hover:text-accent sm:inline">
             Wishlist ({wishlist.count})
           </NavLink>
@@ -103,7 +106,7 @@ function Header() {
               {n.label}
             </Link>
           ))}
-          <Link to={user ? '/account' : '/signin'} className="py-3 text-base">Account</Link>
+          <Link to={user ? '/account' : '/signin'} className="mt-2 border-t border-line pt-5 pb-3 text-base font-semibold">{user ? 'My account' : 'Sign in or create account'}</Link>
           <Link to="/wishlist" className="py-3 text-base">Wishlist ({wishlist.count})</Link>
           {isAdmin && <Link to="/admin" className="py-3 text-base font-semibold">Admin dashboard</Link>}
         </nav>
