@@ -9,8 +9,8 @@ const EMPTY = { code: '', type: 'percent', value: '', min_order: '', usage_limit
 function status(d) {
   const now = new Date()
   if (!d.is_active) return ['Paused', 'bg-[#F1EFEB] text-[#4A453F]']
-  if (d.expires_at && new Date(d.expires_at) <= now) return ['Expired', 'bg-[#F1EFEB] text-muted']
-  if (d.usage_limit && d.used_count >= d.usage_limit) return ['Used up', 'bg-[#F1EFEB] text-muted']
+  if (d.expires_at && new Date(d.expires_at) <= now) return ['Expired', 'bg-paper text-muted']
+  if (d.usage_limit && d.used_count >= d.usage_limit) return ['Used up', 'bg-paper text-muted']
   if (d.starts_at && new Date(d.starts_at) > now) return ['Scheduled', 'bg-[#FFF1D6] text-[#7A4B00]']
   return ['Active', 'bg-[#E5F0E7] text-ok']
 }
@@ -67,7 +67,7 @@ export default function Discounts() {
     <>
       <PageHead title="Discounts" sub="Promo codes customers enter in their bag" />
       <div className="mt-6 flex flex-wrap items-start gap-4">
-        <div className="a-card min-w-0 flex-[999_1_520px] p-0">
+        <div className="a-card min-w-0 flex-[999_1_520px] overflow-hidden p-0">
           <div className="overflow-x-auto">
             <table className="a-table min-w-[720px]">
               <thead>

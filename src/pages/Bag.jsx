@@ -69,12 +69,12 @@ export default function Bag() {
 
   return (
     <div className="wrap pb-10 pt-12">
-      <h1 className="display text-5xl md:text-[56px]">Your bag</h1>
+      <h1 className="display text-[44px] md:text-[64px]">Your bag</h1>
       <div className="mt-2 text-[15px] text-muted">{cart.count} {cart.count === 1 ? 'item' : 'items'}</div>
 
       <div className="mt-9 flex flex-wrap items-start gap-14">
         <div className="min-w-0 flex-[999_1_560px]">
-          <div className="mb-2 bg-[#EFEDE9] px-5 py-4 text-sm">
+          <div className="mb-2 rounded-2xl bg-cream px-5 py-4 text-sm">
             {cart.subtotal >= FREE_DELIVERY_OVER
               ? <>You qualify for <b>free delivery</b>.</>
               : <>Spend <b>{naira(FREE_DELIVERY_OVER - cart.subtotal)}</b> more for free delivery.</>}
@@ -82,13 +82,13 @@ export default function Bag() {
 
           {cart.items.map((i) => (
             <div key={i.variantId} className="flex gap-5 border-b border-line py-7 md:gap-6">
-              <Link to={`/product/${i.slug}`} className="h-[150px] w-[112px] flex-none md:h-[176px] md:w-[132px]">
+              <Link to={`/product/${i.slug}`} className="h-[150px] w-[112px] flex-none overflow-hidden rounded-2xl md:h-[176px] md:w-[132px]">
                 <ImageSlot src={i.image} alt={i.name} label="Photo" />
               </Link>
               <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <div className="flex flex-wrap justify-between gap-x-4 gap-y-1">
                   <Link to={`/product/${i.slug}`} className="text-[17px] font-semibold hover:text-accent">{i.name}</Link>
-                  <span className="text-[17px] font-semibold">{naira(i.price * i.quantity)}</span>
+                  <span className="num text-[16px]">{naira(i.price * i.quantity)}</span>
                 </div>
                 <div className="text-sm text-muted">Colour: {i.colour} · Size: {i.size}</div>
                 {i.stock === 0 ? (
@@ -99,7 +99,7 @@ export default function Bag() {
                   <div className="text-[13px] font-semibold text-ok">In stock</div>
                 )}
                 <div className="mt-auto flex flex-wrap items-center gap-5 pt-3">
-                  <div className="inline-flex h-11 items-center border border-field">
+                  <div className="inline-flex h-11 items-center rounded-full border border-line bg-cream">
                     <button className="h-full w-11 text-lg" aria-label="Decrease quantity" onClick={() => cart.setQuantity(i.variantId, i.quantity - 1)}>−</button>
                     <span className="w-9 text-center text-[15px]" aria-live="polite">{i.quantity}</span>
                     <button className="h-full w-11 text-lg disabled:text-field" aria-label="Increase quantity" disabled={i.quantity >= i.stock} onClick={() => cart.setQuantity(i.variantId, i.quantity + 1)}>+</button>
@@ -112,13 +112,13 @@ export default function Bag() {
           <Link to="/shop" className="mt-6 inline-block text-sm underline">Continue shopping</Link>
         </div>
 
-        <aside className="w-full max-w-[440px] flex-1 basis-[360px] border border-line bg-white p-6 md:p-8">
+        <aside className="w-full max-w-[440px] flex-1 basis-[360px] rounded-[28px] bg-cream p-6 md:p-8 lg:sticky lg:top-24">
           <h2 className="display mb-5 text-2xl">Order summary</h2>
           <form onSubmit={apply}>
             <label htmlFor="promo" className="kicker mb-2.5 block">Promo code</label>
             <div className="flex">
-              <input id="promo" value={codeInput} onChange={(e) => setCodeInput(e.target.value)} placeholder="Enter code" className="field min-w-0 flex-1 border-r-0 uppercase" />
-              <button className="btn min-h-12 px-5" disabled={checking}>{checking ? '…' : 'Apply'}</button>
+              <input id="promo" value={codeInput} onChange={(e) => setCodeInput(e.target.value)} placeholder="Enter code" className="field min-w-0 flex-1 rounded-r-none border-r-0 uppercase" />
+              <button className="btn min-h-12 rounded-l-none px-5" disabled={checking}>{checking ? '…' : 'Apply'}</button>
             </div>
           </form>
           <div className="mt-2 min-h-5 text-[13px]" aria-live="polite">
@@ -137,12 +137,12 @@ export default function Bag() {
           </div>
           <div className="mt-3 flex items-baseline justify-between border-t border-ink pt-4">
             <span className="kicker">Total</span>
-            <span className="text-2xl font-bold">{naira(total)}</span>
+            <span className="num text-2xl">{naira(total)}</span>
           </div>
           {soldOut ? (
             <button className="btn mt-6 min-h-14 w-full" disabled>Remove sold out items</button>
           ) : (
-            <Link to="/checkout" className="btn mt-6 min-h-14 w-full">Checkout</Link>
+            <Link to="/checkout" className="btn-accent mt-6 min-h-14 w-full">Checkout</Link>
           )}
           <div className="mt-4 text-center text-[13px] text-muted">Secure payment with Paystack</div>
         </aside>

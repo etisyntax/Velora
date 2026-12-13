@@ -1,17 +1,25 @@
 @import "tailwindcss";
 
+/* VELORA palette: ink and bone with an oxblood signature and a little brass.
+   Neutrals do most of the work; colour is used sparingly so it reads premium. */
 @theme {
-  --color-ink: #111111;
-  --color-paper: #FAFAF8;
-  --color-stone: #E9E6E1;
-  --color-line: #E2DED8;
-  --color-field: #CFCAC2;
-  --color-muted: #6B655D;
-  --color-body: #3D3934;
-  --color-accent: #8A2B1E;
-  --color-ok: #2F5D3A;
-  --font-display: "Archivo", system-ui, sans-serif;
+  --color-ink: #141110;
+  --color-espresso: #221B17;
+  --color-paper: #F2EEE7;
+  --color-cream: #FAF7F2;
+  --color-stone: #E4DDD2;
+  --color-line: #DDD5C9;
+  --color-field: #C9C0B3;
+  --color-muted: #6E655B;
+  --color-body: #3B342E;
+  --color-accent: #6E1F2B;
+  --color-accent-dark: #561722;
+  --color-brass: #C9A46A;
+  --color-ok: #2F6B3F;
+  --color-danger: #A3301F;
+  --font-display: "Syne", system-ui, sans-serif;
   --font-sans: "Inter Tight", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
 }
 
 @layer base {
@@ -20,49 +28,64 @@
   a { @apply transition-colors; }
   button { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
+  ::selection { background: #6E1F2B; color: #FAF7F2; }
 }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-[1360px] px-5 md:px-10; }
-  .display { @apply font-display font-extrabold uppercase tracking-tight; }
-  .kicker { @apply text-xs font-semibold uppercase tracking-[0.14em]; }
-  .btn { @apply inline-flex min-h-12 items-center justify-center bg-ink px-7 text-[13px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-accent disabled:bg-field disabled:text-body; }
-  .btn-ghost { @apply inline-flex min-h-12 items-center justify-center border border-ink px-7 text-[13px] font-semibold uppercase tracking-[0.1em] transition-colors hover:bg-ink hover:text-white; }
-  .field { @apply h-12 w-full border border-field bg-white px-3.5 text-[15px] outline-none focus:border-ink; }
+  .wrap { @apply mx-auto w-full max-w-[1360px] px-4 md:px-10; }
+  .display { @apply font-display font-extrabold uppercase tracking-[-0.02em]; }
+  .kicker { @apply text-[11px] font-semibold uppercase tracking-[0.16em]; }
+  .num { @apply font-mono tracking-tight; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-7 text-sm font-semibold text-cream transition-colors hover:bg-accent disabled:bg-field disabled:text-body; }
+  .btn-accent { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-7 text-sm font-semibold text-cream transition-colors hover:bg-accent-dark disabled:bg-field disabled:text-body; }
+  .btn-ghost { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-ink/80 px-7 text-sm font-semibold transition-colors hover:bg-ink hover:text-cream; }
+  .field { @apply h-12 w-full rounded-xl border border-field bg-cream px-4 text-[15px] outline-none transition-colors focus:border-ink; }
   .label { @apply flex flex-col gap-1.5 text-[13px] font-semibold; }
+  .pill { @apply inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em]; }
 
   /* Admin */
-  .a-card { @apply border border-line bg-white p-6; }
-  .a-field { @apply h-11 w-full border border-field bg-white px-3 text-sm font-normal outline-none focus:border-ink; }
-  .a-btn { @apply inline-flex h-11 items-center justify-center bg-ink px-5 text-[13px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-accent disabled:bg-field; }
-  .a-btn-ghost { @apply inline-flex h-11 items-center justify-center border border-field bg-white px-4 text-sm transition-colors hover:border-ink; }
-  .chip { @apply inline-block px-2 py-1 text-[11px] font-bold uppercase tracking-[0.08em]; }
+  .a-card { @apply rounded-3xl bg-cream p-6 shadow-[0_1px_2px_rgba(20,17,16,0.04)]; }
+  .a-field { @apply h-11 w-full rounded-xl border border-line bg-white px-3.5 text-sm font-normal outline-none transition-colors focus:border-ink; }
+  .a-btn { @apply inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-cream transition-colors hover:bg-accent disabled:bg-field; }
+  .a-btn-ghost { @apply inline-flex h-11 items-center justify-center gap-2 rounded-full border border-line bg-cream px-4 text-sm font-medium transition-colors hover:border-ink; }
+  .chip { @apply inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em]; }
+  .tab { @apply h-9 rounded-full px-3.5 text-sm transition-colors; }
   .a-table { @apply w-full border-separate border-spacing-0 text-sm; }
-  .a-table thead th { @apply border-b border-line bg-paper px-4 py-3.5 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-muted; }
-  .a-table tbody th, .a-table td { @apply border-b border-[#EFEDE9] px-4 py-3.5 text-left align-middle; }
+  .a-table thead th { @apply border-b border-line px-4 pb-3 pt-1 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-muted; }
+  .a-table tbody th, .a-table td { @apply border-b border-[#EAE4DB] px-4 py-3.5 text-left align-middle; }
   .a-table tbody tr:last-child td, .a-table tbody tr:last-child th { @apply border-b-0; }
 }
 
 /* ---------- Motion ---------- */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
 
-@keyframes rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
 
-@keyframes slowzoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes slowzoom { from { transform: scale(1.1); } to { transform: scale(1); } }
 .slowzoom { animation: slowzoom 2.4s cubic-bezier(.2,.7,.2,1) both; }
 
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
-.page { animation: fadein .45s ease both; }
+.page { animation: fadein .4s ease both; }
 
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee { animation: marquee 28s linear infinite; }
+.marquee { animation: marquee 32s linear infinite; }
 
 @keyframes slidein { from { transform: translateX(100%); } to { transform: none; } }
-.drawer { animation: slidein .4s cubic-bezier(.2,.7,.2,1) both; }
+.drawer { animation: slidein .42s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes slideleft { from { transform: translateX(-100%); } to { transform: none; } }
+.drawer-left { animation: slideleft .42s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes sheetup { from { transform: translateY(100%); } to { transform: none; } }
+.sheet { animation: sheetup .38s cubic-bezier(.2,.7,.2,1) both; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .rise, .slowzoom, .page, .marquee, .drawer { animation: none; }
+  .rise, .slowzoom, .page, .marquee, .drawer, .drawer-left, .sheet { animation: none; }
 }

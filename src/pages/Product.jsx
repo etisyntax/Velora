@@ -114,17 +114,17 @@ export default function Product() {
                   key={img.url}
                   onClick={() => setImageIndex(i)}
                   aria-label={`Show image ${i + 1}`}
-                  className={`h-[116px] w-[88px] flex-none overflow-hidden ${i === imageIndex ? 'outline outline-2 outline-offset-2 outline-ink' : ''}`}
+                  className={`h-[116px] w-[88px] flex-none overflow-hidden rounded-2xl transition-opacity ${i === imageIndex ? 'outline outline-2 outline-offset-2 outline-ink' : 'opacity-70 hover:opacity-100'}`}
                 >
                   <ImageSlot src={img.url} alt="" />
                 </button>
               ))}
             </div>
           )}
-          <div className="relative aspect-[4/5] min-w-0 flex-1 overflow-hidden">
+          <div className="relative aspect-[4/5] min-w-0 flex-1 overflow-hidden rounded-[28px]">
             <div key={imageIndex} className="page h-full w-full"><ImageSlot src={images[imageIndex]?.url} alt={product.name} label="Product photo" /></div>
             {images.length > 1 && (
-              <div className="absolute bottom-4 right-4 bg-white px-3 py-2 text-xs font-semibold">
+              <div className="num absolute bottom-4 right-4 rounded-full bg-cream/95 px-3 py-1.5 text-xs">
                 {imageIndex + 1} / {images.length}
               </div>
             )}
@@ -133,15 +133,15 @@ export default function Product() {
 
         {/* Details */}
         <div className="max-w-[480px] flex-1 basis-[360px]">
-          {product.is_new && <div className="kicker text-accent">New in</div>}
-          <h1 className="display mt-3 mb-2.5 text-4xl leading-none md:text-[44px]">{product.name}</h1>
+          {product.is_new && <span className="pill bg-ink text-cream">New in</span>}
+          <h1 className="display mb-3 mt-3 text-[38px] leading-[0.95] md:text-[52px]">{product.name}</h1>
           {reviews.length > 0 && (
             <div className="flex items-center gap-3 text-sm">
               <Stars value={avg} />
               <a href="#reviews" className="underline">{avg.toFixed(1)} · {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'}</a>
             </div>
           )}
-          <div className="mt-5 text-2xl font-semibold">
+          <div className="num mt-5 text-2xl">
             {onSale ? (
               <>
                 <s className="mr-2 text-lg font-normal text-muted">{naira(product.compare_at_price)}</s>
@@ -162,7 +162,7 @@ export default function Product() {
                   aria-label={c.name}
                   aria-pressed={colour === c.name}
                   title={c.name}
-                  className="h-11 w-11 rounded-full border border-field"
+                  className="h-11 w-11 rounded-full ring-1 ring-black/10"
                   style={{ background: c.hex, boxShadow: colour === c.name ? '0 0 0 3px #FAFAF8, 0 0 0 5px #111' : 'none' }}
                 />
               ))}
@@ -183,12 +183,12 @@ export default function Product() {
                     onClick={() => { setSize(s); setAdded(false) }}
                     aria-pressed={on}
                     aria-label={out ? `${s}, sold out` : s}
-                    className={`h-12 border text-sm ${
+                    className={`h-12 rounded-xl border text-sm transition-colors ${
                       out
-                        ? 'border-field bg-[#F1EFEB] text-[#9A948C] line-through'
+                        ? 'border-line bg-paper text-[#A39A8F] line-through'
                         : on
-                          ? 'border-ink bg-ink text-white'
-                          : 'border-field bg-white hover:border-ink'
+                          ? 'border-ink bg-ink text-cream'
+                          : 'border-line bg-cream hover:border-ink'
                     }`}
                   >
                     {s}
@@ -204,13 +204,13 @@ export default function Product() {
           </div>
 
           <div className="mt-6 flex gap-2.5">
-            <button onClick={addToBag} disabled={!canAdd || atLimit} className="btn min-h-14 flex-1">
+            <button onClick={addToBag} disabled={!canAdd || atLimit} className="btn-accent min-h-14 flex-1">
               {!selected ? 'Select a size' : atLimit ? 'All available stock is in your bag' : 'Add to bag'}
             </button>
-            <HeartButton productId={product.id} className="h-14 w-14 rounded-none border border-ink" />
+            <HeartButton productId={product.id} className="h-14 w-14 border border-line" />
           </div>
           {added && (
-            <div className="mt-3 flex items-center justify-between bg-[#EFEDE9] px-4 py-3 text-sm">
+            <div className="mt-3 flex items-center justify-between rounded-2xl bg-cream px-4 py-3 text-sm">
               <span>Added to your bag.</span>
               <button className="font-semibold underline" onClick={() => navigate('/bag')}>View bag</button>
             </div>

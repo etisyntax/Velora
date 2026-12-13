@@ -3,8 +3,8 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useAuth } from '../context/AuthContext'
-import { naira, FREE_DELIVERY_OVER } from '../lib/store'
 import BagDrawer from './BagDrawer'
+import Icon from './Icon'
 
 const NAV = [
   { to: '/shop?new=1', label: 'New in' },
@@ -14,6 +14,52 @@ const NAV = [
   { to: '/shop?category=accessories', label: 'Accessories' },
   { to: '/shop?sale=1', label: 'Sale', accent: true },
 ]
+
+function Ticker() {
+  const items = ['Free delivery over ₦100,000', 'Easy returns within 14 days', 'First order? VELORA10 for 10% off', 'Secure checkout with Paystack']
+  return (
+    <div className="overflow-hidden bg-espresso py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#E9E1D4]">
+      <div className="marquee flex w-max">
+        {[0, 1].map((k) => (
+          <div key={k} className="flex shrink-0" aria-hidden={k === 1}>
+            {items.map((t) => (
+              <span key={t} className="flex items-center whitespace-nowrap px-6">
+                {t}<span className="ml-12 text-brass">✦</span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function MenuDrawer({ open, onClose }) {
+  const { user, isAdmin } = useAuth()
+  if (!open) return null
+  return (
+    <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+      <button className="page absolute inset-0 h-full w-full bg-ink/40" aria-label="Close menu" onClick={onClose} />
+      <aside className="drawer-left absolute left-0 top-0 flex h-full w-[86%] max-w-sm flex-col bg-paper">
+        <div className="flex items-center justify-between px-5 py-4">
+          <span className="font-display text-xl font-extrabold tracking-[0.24em]">VELORA</span>
+          <button onClick={onClose} aria-label="Close menu" className="flex h-11 w-11 items-center justify-center rounded-full bg-cream"><Icon name="close" /></button>
+        </div>
+        <nav className="flex flex-col px-5 pt-4" aria-label="Categories">
+          {NAV.map((n, i) => (
+            <Link key={n.label} to={n.to} onClick={onClose} className={`rise flex items-center justify-between border-b border-line py-4 font-display text-[28px] font-extrabold uppercase tracking-[-0.02em] ${n.accent ? 'text-accent' : ''}`} style={{ animationDelay: `${120 + i * 45}ms` }}>
+              {n.label}<Icon name="arrow" size={18} />
+            </Link>
+          ))}
+        </nav>
+        <div className="mt-auto flex flex-col gap-2 p-5">
+          {isAdmin && <Link to="/admin" onClick={onClose} className="btn-accent">Admin dashboard</Link>}
+          <Link to={user ? '/account' : '/signin'} onClick={onClose} className="btn-ghost">{user ? 'My account' : 'Sign in or create account'}</Link>
+        </div>
+      </aside>
+    </div>
+  )
+}
 
 function Header() {
   const { count } = useCart()
@@ -31,132 +77,112 @@ function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close the mobile menu after navigating
-  const [lastPath, setLastPath] = useState(current)
-  if (lastPath !== current) {
-    setLastPath(current)
-    setOpen(false)
-  }
-
   return (
-    <header
-      className={`sticky top-0 z-40 border-b transition-all duration-300 ${
-        scrolled ? 'border-line bg-paper/90 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md' : 'border-line bg-paper'
-      }`}
-    >
-      <div className={`wrap flex items-center justify-between gap-4 transition-all duration-300 ${scrolled ? 'min-h-[60px]' : 'min-h-[72px]'}`}>
-        <button
-          className="flex h-11 w-11 items-center justify-center lg:hidden"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          onClick={() => setOpen((o) => !o)}
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
-        </button>
+    <>
+      <header className={`sticky top-0 z-40 transition-all duration-300 ${scrolled ? 'bg-paper/85 shadow-[0_10px_30px_rgba(20,17,16,0.06)] backdrop-blur-lg' : 'bg-paper'}`}>
+        <div className={`wrap grid grid-cols-[1fr_auto_1fr] items-center transition-all duration-300 ${scrolled ? 'h-14' : 'h-16 md:h-[72px]'}`}>
+          <div className="flex items-center">
+            <button className="-ml-2 flex h-11 w-11 items-center justify-center rounded-full lg:hidden" aria-label="Open menu" onClick={() => setOpen(true)}>
+              <Icon name="menu" size={22} />
+            </button>
+            <nav className="hidden gap-7 text-[13px] font-medium lg:flex" aria-label="Main">
+              {NAV.map((n) => (
+                <Link
+                  key={n.label}
+                  to={n.to}
+                  className={`relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300 ${
+                    current === n.to ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'
+                  } ${n.accent ? 'text-accent' : ''}`}
+                >
+                  {n.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
 
-        <nav className="hidden flex-wrap gap-6 text-sm font-medium lg:flex" aria-label="Main">
-          {NAV.map((n) => (
-            <Link
-              key={n.label}
-              to={n.to}
-              className={`relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300 ${
-                current === n.to ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'
-              } ${n.accent ? 'text-accent' : ''}`}
-            >
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-
-        <Link
-          to="/"
-          className={`display font-black tracking-[0.32em] transition-all duration-300 ${scrolled ? 'text-xl md:text-2xl' : 'text-2xl md:text-[28px]'}`}
-          aria-label="VELORA home"
-        >
-          VELORA
-        </Link>
-
-        <div className="flex items-center gap-5 text-sm font-medium">
-          {isAdmin && (
-            <Link to="/admin" className="hidden bg-ink px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-white hover:bg-accent sm:inline">
-              Admin
-            </Link>
-          )}
-          <NavLink to={user ? '/account' : '/signin'} className="hidden hover:text-accent sm:inline">
-            {user ? 'Account' : 'Sign in'}
-          </NavLink>
-          <Link to={user ? '/account' : '/signin'} aria-label={user ? 'Account' : 'Sign in'} className="flex h-11 w-9 items-center justify-center sm:hidden">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+          <Link to="/" aria-label="VELORA home" className={`font-display font-extrabold tracking-[0.26em] transition-all duration-300 ${scrolled ? 'text-xl' : 'text-[22px] md:text-[26px]'}`} style={{ paddingLeft: '0.26em' }}>
+            VELORA
           </Link>
-          <NavLink to="/wishlist" className="hidden hover:text-accent sm:inline">
-            Wishlist ({wishlist.count})
-          </NavLink>
-          <NavLink to="/bag" className="hover:text-accent">
-            Bag (<span key={count} className="inline-block animate-[rise_.4s_ease]">{count}</span>)
-          </NavLink>
-        </div>
-      </div>
 
-      {open && (
-        <nav className="wrap flex flex-col border-t border-line bg-paper py-3 lg:hidden" aria-label="Mobile">
-          {NAV.map((n) => (
-            <Link key={n.label} to={n.to} className={`py-3 text-base ${n.accent ? 'text-accent' : ''}`}>
-              {n.label}
-            </Link>
-          ))}
-          <Link to={user ? '/account' : '/signin'} className="mt-2 border-t border-line pt-5 pb-3 text-base font-semibold">{user ? 'My account' : 'Sign in or create account'}</Link>
-          <Link to="/wishlist" className="py-3 text-base">Wishlist ({wishlist.count})</Link>
-          {isAdmin && <Link to="/admin" className="py-3 text-base font-semibold">Admin dashboard</Link>}
-        </nav>
-      )}
-    </header>
+          <div className="flex items-center justify-end gap-1 text-[13px] font-medium">
+            <Link to="/shop" aria-label="Search the shop" className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full lg:hidden"><Icon name="search" /></Link>
+            {isAdmin && <Link to="/admin" className="mr-2 hidden rounded-full bg-accent px-3.5 py-1.5 text-xs font-semibold text-cream hover:bg-accent-dark lg:inline">Admin</Link>}
+            <NavLink to={user ? '/account' : '/signin'} className="hidden items-center gap-2 rounded-full px-3 py-2 hover:bg-cream lg:flex"><Icon name="user" size={18} />{user ? 'Account' : 'Sign in'}</NavLink>
+            <NavLink to="/wishlist" aria-label={`Wishlist, ${wishlist.count} saved`} className="hidden items-center gap-2 rounded-full px-3 py-2 hover:bg-cream lg:flex"><Icon name="heart" size={18} /><span className="num">{wishlist.count}</span></NavLink>
+            <NavLink to="/bag" className="ml-1 hidden items-center gap-2 rounded-full bg-ink px-4 py-2 text-cream hover:bg-accent lg:flex">
+              <Icon name="bag" size={18} />Bag <span key={count} className="num inline-block animate-[rise_.4s_ease]">{count}</span>
+            </NavLink>
+          </div>
+        </div>
+      </header>
+      <MenuDrawer open={open} onClose={() => setOpen(false)} />
+    </>
+  )
+}
+
+// Phone tab bar, so the main destinations are always one tap away
+function TabBar() {
+  const { count } = useCart()
+  const { user } = useAuth()
+  const { pathname } = useLocation()
+  const tabs = [
+    { to: '/', icon: 'home', label: 'Home', on: pathname === '/' },
+    { to: '/shop', icon: 'grid', label: 'Shop', on: pathname.startsWith('/shop') || pathname.startsWith('/product') },
+    { to: '/wishlist', icon: 'heart', label: 'Saved', on: pathname === '/wishlist' },
+    { to: '/bag', icon: 'bag', label: 'Bag', on: pathname === '/bag', badge: count },
+    { to: user ? '/account' : '/signin', icon: 'user', label: user ? 'Me' : 'Sign in', on: pathname === '/account' || pathname === '/signin' },
+  ]
+  return (
+    <nav aria-label="Shop" className="safe-bottom fixed inset-x-3 bottom-3 z-40 rounded-[22px] bg-ink/95 shadow-[0_14px_34px_rgba(20,17,16,0.28)] backdrop-blur lg:hidden">
+      <div className="flex h-16 items-center justify-around">
+        {tabs.map((t) => (
+          <Link key={t.label} to={t.to} aria-current={t.on ? 'page' : undefined} className={`relative flex min-w-14 flex-col items-center gap-1 text-[10px] font-semibold ${t.on ? 'text-brass' : 'text-[#A39A8F]'}`}>
+            <Icon name={t.icon} size={21} fill={t.on && t.icon === 'heart' ? 'currentColor' : 'none'} />
+            {t.label}
+            {t.badge > 0 && <span className="num absolute -top-1 right-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brass px-1 text-[10px] font-medium text-ink">{t.badge}</span>}
+          </Link>
+        ))}
+      </div>
+    </nav>
   )
 }
 
 function Footer() {
   return (
-    <footer className="mt-28 bg-ink text-white">
-      <div className="overflow-hidden border-b border-white/10 py-10">
-        <div className="marquee flex w-max gap-16 whitespace-nowrap">
-          {Array.from({ length: 2 }, (_, k) => (
-            <div key={k} className="display flex gap-16 text-6xl font-black text-white/90 md:text-8xl" aria-hidden={k === 1}>
-              <span>VELORA</span><span className="text-white/25">Winter 26</span>
-              <span>VELORA</span><span className="text-white/25">Quiet Hours</span>
-              <span>VELORA</span><span className="text-white/25">Made to move</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="wrap flex flex-wrap justify-between gap-12 pb-10 pt-16">
+    <footer className="mt-24 rounded-t-[32px] bg-espresso pb-28 text-[#E9E1D4] md:mt-32 md:rounded-t-[48px] lg:pb-0">
+      <div className="wrap flex flex-wrap justify-between gap-12 pt-14 md:pt-20">
         <div className="max-w-md flex-1 basis-80">
-          <p className="text-[15px] leading-relaxed text-[#CFCAC2]">
-            New drops, early access to sales and the occasional good playlist.
-          </p>
-          <form className="mt-5 flex" onSubmit={(e) => e.preventDefault()}>
+          <div className="font-display text-3xl font-extrabold uppercase tracking-[-0.02em] text-cream md:text-4xl">Dressed for<br />the long days.</div>
+          <p className="mt-4 text-[15px] leading-relaxed text-[#B8AEA2]">New drops, early access to sales and the occasional good playlist.</p>
+          <form className="mt-6 flex rounded-full bg-[#2E2520] p-1.5" onSubmit={(e) => e.preventDefault()}>
             <label htmlFor="newsletter" className="sr-only">Email address</label>
-            <input id="newsletter" type="email" placeholder="Email address" className="h-12 min-w-0 flex-1 border border-white/30 bg-transparent px-3.5 text-[15px] text-white outline-none placeholder:text-white/50 focus:border-white" />
-            <button className="btn bg-white text-ink hover:text-white">Join</button>
+            <input id="newsletter" type="email" placeholder="Email address" className="h-11 min-w-0 flex-1 bg-transparent px-4 text-[15px] text-cream outline-none placeholder:text-[#8C8278]" />
+            <button className="h-11 rounded-full bg-brass px-5 text-sm font-semibold text-ink hover:bg-cream">Join</button>
           </form>
         </div>
         <div className="flex flex-wrap gap-14 text-sm">
           <div className="flex flex-col gap-3">
-            <span className="kicker text-white/60">Shop</span>
-            <Link to="/shop?new=1" className="hover:text-white/70">New in</Link>
-            <Link to="/shop?gender=women" className="hover:text-white/70">Women</Link>
-            <Link to="/shop?gender=men" className="hover:text-white/70">Men</Link>
-            <Link to="/shop?sale=1" className="hover:text-white/70">Sale</Link>
+            <span className="kicker text-[#8C8278]">Shop</span>
+            <Link to="/shop?new=1" className="hover:text-brass">New in</Link>
+            <Link to="/shop?gender=women" className="hover:text-brass">Women</Link>
+            <Link to="/shop?gender=men" className="hover:text-brass">Men</Link>
+            <Link to="/shop?sale=1" className="hover:text-brass">Sale</Link>
           </div>
           <div className="flex flex-col gap-3">
-            <span className="kicker text-white/60">Help</span>
-            <Link to="/account" className="hover:text-white/70">Track an order</Link>
-            <Link to="/account" className="hover:text-white/70">Returns</Link>
-            <a href="mailto:hello@velora.ng" className="hover:text-white/70">Contact us</a>
+            <span className="kicker text-[#8C8278]">Help</span>
+            <Link to="/account" className="hover:text-brass">Track an order</Link>
+            <Link to="/account" className="hover:text-brass">Returns</Link>
+            <a href="mailto:hello@velora.ng" className="hover:text-brass">Contact us</a>
           </div>
         </div>
       </div>
-      <div className="wrap pb-8 text-[13px] text-white/50">© 2026 VELORA. All rights reserved.</div>
+      <div className="mt-14 overflow-hidden border-t border-white/10 pt-6 md:mt-20">
+        <div className="wrap font-display text-[22vw] font-extrabold uppercase leading-[0.78] tracking-[-0.04em] text-[#2E2520] lg:text-[17vw]" aria-hidden="true">Velora</div>
+      </div>
+      <div className="wrap flex flex-wrap justify-between gap-2 py-6 text-[12px] text-[#8C8278]">
+        <span>© 2026 VELORA. All rights reserved.</span>
+        <span>Made in Abuja</span>
+      </div>
     </footer>
   )
 }
@@ -167,14 +193,13 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="bg-ink px-4 py-2.5 text-center text-xs uppercase tracking-[0.12em] text-white">
-        Free delivery on orders over {naira(FREE_DELIVERY_OVER)} · Easy returns within 14 days
-      </div>
+      <Ticker />
       <Header />
       <main key={pathname} className="page flex-1">
         <Outlet />
       </main>
       <Footer />
+      <TabBar />
       <BagDrawer />
     </div>
   )

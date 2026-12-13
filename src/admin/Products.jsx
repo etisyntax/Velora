@@ -15,7 +15,7 @@ const TABS = [
 const STATUS_CHIP = {
   active: 'bg-[#E5F0E7] text-ok',
   draft: 'bg-[#F1EFEB] text-[#4A453F]',
-  archived: 'bg-[#F1EFEB] text-muted',
+  archived: 'bg-paper text-muted',
 }
 
 export default function Products() {
@@ -67,11 +67,11 @@ export default function Products() {
         <Link to="/admin/products/new" className="a-btn h-12">+ Add product</Link>
       </PageHead>
 
-      <div className="a-card mt-6 p-0">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
+      <div className="a-card mt-6 overflow-hidden p-0">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-3 py-3 md:px-4">
           <div className="flex flex-wrap gap-1" role="tablist">
             {TABS.map((t) => (
-              <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className={`h-10 px-3.5 text-sm ${tab === t.id ? 'bg-ink font-semibold text-white' : 'hover:bg-[#F3F1EE]'}`}>
+              <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className={`h-9 rounded-full px-3.5 text-sm transition-colors ${tab === t.id ? 'bg-ink font-semibold text-cream' : 'hover:bg-paper'}`}>
                 {t.label} ({count(t.id)})
               </button>
             ))}
@@ -105,10 +105,10 @@ export default function Products() {
                 const stock = totalStock(p.variants)
                 const lowCount = p.variants.filter((v) => v.stock > 0 && v.stock <= (p.low_stock_threshold ?? 3)).length
                 return (
-                  <tr key={p.id} className="hover:bg-[#FBFAF8]">
+                  <tr key={p.id} className="hover:bg-paper/60">
                     <th scope="row" className="font-semibold">
                       <Link to={`/admin/products/${p.id}`} className="flex items-center gap-3 hover:text-accent">
-                        <span className="h-14 w-11 flex-none overflow-hidden bg-stone">{img && <img src={img} alt="" className="h-full w-full object-cover" />}</span>
+                        <span className="h-14 w-11 flex-none overflow-hidden rounded-xl bg-stone">{img && <img src={img} alt="" className="h-full w-full object-cover" />}</span>
                         {p.name}
                       </Link>
                     </th>

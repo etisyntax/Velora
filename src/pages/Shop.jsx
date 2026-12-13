@@ -88,7 +88,7 @@ export default function Shop() {
   ].filter(Boolean)
 
   const pill = (on) =>
-    `h-10 min-w-11 border px-3 text-[13px] ${on ? 'border-ink bg-ink text-white' : 'border-field bg-white hover:border-ink'}`
+    `h-10 min-w-11 rounded-full border px-3.5 text-[13px] transition-colors ${on ? 'border-ink bg-ink text-cream' : 'border-line bg-cream hover:border-ink'}`
 
   return (
     <div className="wrap pb-10 pt-10">
@@ -97,17 +97,17 @@ export default function Shop() {
       </div>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display text-5xl leading-[0.95] md:text-[64px]">{title}</h1>
+          <h1 className="display text-[44px] leading-[0.92] md:text-[72px]">{title}</h1>
           <div className="mt-2.5 text-[15px] text-muted">
             {products ? `${results.length} ${results.length === 1 ? 'piece' : 'pieces'}` : 'Loading'}
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <button className="btn-ghost min-h-11 px-4 lg:hidden" onClick={() => setFiltersOpen((o) => !o)} aria-expanded={filtersOpen}>
+          <button className="btn-ghost min-h-11 px-5 lg:hidden" onClick={() => setFiltersOpen((o) => !o)} aria-expanded={filtersOpen}>
             Filters
           </button>
           <label htmlFor="sort" className="kicker">Sort</label>
-          <select id="sort" value={f.sort} onChange={(e) => set('sort', e.target.value)} className="h-11 border border-field bg-white px-3 text-sm">
+          <select id="sort" value={f.sort} onChange={(e) => set('sort', e.target.value)} className="h-11 rounded-full border border-line bg-cream px-4 text-sm">
             <option value="newest">Newest first</option>
             <option value="price-asc">Price, low to high</option>
             <option value="price-desc">Price, high to low</option>
@@ -118,7 +118,7 @@ export default function Shop() {
       {chips.length > 0 && (
         <div className="mt-6 flex flex-wrap gap-2">
           {chips.map((c) => (
-            <button key={c.key} onClick={() => set(c.key, null)} className="flex items-center gap-2 border border-ink px-3 py-2 text-[13px]">
+            <button key={c.key} onClick={() => set(c.key, null)} className="flex items-center gap-2 rounded-full bg-ink px-3.5 py-2 text-[13px] text-cream">
               {c.label} <span aria-hidden="true">×</span>
               <span className="sr-only">remove filter</span>
             </button>
@@ -128,7 +128,7 @@ export default function Shop() {
       )}
 
       <div className="mt-8 flex flex-wrap gap-12">
-        <aside className={`${filtersOpen ? 'flex' : 'hidden'} w-full flex-col gap-8 lg:flex lg:w-60`}>
+        <aside className={`${filtersOpen ? 'flex' : 'hidden'} w-full flex-col gap-8 rounded-[24px] bg-cream p-5 lg:flex lg:w-64 lg:self-start`}>
           <div>
             <div className="kicker mb-3">Category</div>
             <div className="flex flex-col">
@@ -182,7 +182,7 @@ export default function Shop() {
         </aside>
 
         <section className="min-w-0 flex-[999_1_560px]">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 xl:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-5 xl:grid-cols-3">
             {products === null
               ? Array.from({ length: 6 }, (_, i) => <CardSkeleton key={i} />)
               : results.slice(0, shown).map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}

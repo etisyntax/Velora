@@ -42,16 +42,16 @@ export default function SignIn() {
     setMsg(error ? { ok: false, text: error.message } : { ok: true, text: 'If that email has an account, a reset link is on its way.' })
   }
 
-  const tab = (on) => `h-[52px] flex-1 text-[13px] font-semibold uppercase tracking-[0.12em] ${on ? 'shadow-[inset_0_-2px_0_#111]' : 'text-muted'}`
+  const tab = (on) => `h-11 flex-1 rounded-full text-[13px] font-semibold transition-colors ${on ? 'bg-ink text-cream' : 'text-muted'}`
 
   return (
-    <div className="flex justify-center px-6 pb-10 pt-16 md:pt-[72px]">
-      <div className="w-full max-w-[440px]">
+    <div className="flex justify-center px-4 pb-10 pt-8 md:pt-16">
+      <div className="w-full max-w-[460px] rounded-[32px] bg-cream p-6 md:p-10">
         <h1 className="display text-center text-5xl leading-[0.95]">{up ? 'Join VELORA' : 'Welcome back'}</h1>
         <p className="mb-8 mt-3.5 text-center text-[15px] text-body">
           {up ? 'Create an account to save pieces and track every order.' : 'Sign in to see your orders and saved pieces.'}
         </p>
-        <div className="mb-7 flex border-b border-line" role="tablist">
+        <div className="mb-7 flex rounded-full bg-paper p-1" role="tablist">
           <button role="tab" aria-selected={!up} className={tab(!up)} onClick={() => { setMode('in'); setMsg(null) }}>Sign in</button>
           <button role="tab" aria-selected={up} className={tab(up)} onClick={() => { setMode('up'); setMsg(null) }}>Create account</button>
         </div>
@@ -70,7 +70,7 @@ export default function SignIn() {
             </div>
           )}
           {msg && <p className={`text-sm font-semibold ${msg.ok ? 'text-ok' : 'text-accent'}`} role="status">{msg.text}</p>}
-          <button className="btn mt-2 min-h-[52px]" disabled={busy}>{busy ? 'Please wait…' : up ? 'Create account' : 'Sign in'}</button>
+          <button className="btn-accent mt-2 min-h-[52px]" disabled={busy}>{busy ? 'Please wait…' : up ? 'Create account' : 'Sign in'}</button>
         </form>
         <p className="mt-7 text-center text-[13px] text-muted">Signing in lets you track orders, save your wishlist and check out faster.</p>
       </div>

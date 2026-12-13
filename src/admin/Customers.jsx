@@ -48,7 +48,7 @@ export default function Customers() {
         <div className="a-card"><div className="kicker text-muted">Returning customers</div><div className="mt-2 text-[28px] font-bold">{buyers ? Math.round((repeat / buyers) * 100) : 0}%</div></div>
       </div>
 
-      <div className="a-card mt-4 p-0">
+      <div className="a-card mt-4 overflow-hidden p-0">
         <div className="overflow-x-auto">
           <table className="a-table min-w-[760px]">
             <thead>
@@ -66,7 +66,7 @@ export default function Customers() {
                 <tr key={p.id}>
                   <th scope="row" className="font-normal">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-stone text-[13px] font-bold">{initials(p.full_name)}</span>
+                      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-paper text-[13px] font-bold">{initials(p.full_name)}</span>
                       <span>
                         <b>{p.full_name || 'No name'}</b>
                         {p.role === 'admin' && <span className="chip ml-2 bg-ink text-white">Admin</span>}

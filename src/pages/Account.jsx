@@ -56,16 +56,16 @@ export default function Account() {
 
       <div className="mt-10 flex flex-wrap gap-14">
         <nav className="flex w-full flex-row flex-wrap gap-0.5 md:w-56 md:flex-col" aria-label="Account">
-          {isAdmin && <Link to="/admin" className="flex min-h-11 items-center border border-ink px-3.5 text-[15px] font-semibold hover:bg-ink hover:text-white">Admin dashboard</Link>}
-          <Link to="/account" className="flex min-h-11 items-center bg-ink px-3.5 text-[15px] text-white">Orders</Link>
-          <Link to="/wishlist" className="flex min-h-11 items-center px-3.5 text-[15px] hover:text-accent">Wishlist</Link>
-          <button onClick={signOut} className="flex min-h-11 items-center px-3.5 text-left text-[15px] text-muted hover:text-accent">Sign out</button>
+          {isAdmin && <Link to="/admin" className="flex min-h-11 items-center rounded-full bg-accent px-4 text-[15px] font-semibold text-cream hover:bg-accent-dark">Admin dashboard</Link>}
+          <Link to="/account" className="flex min-h-11 items-center rounded-full bg-ink px-4 text-[15px] text-cream">Orders</Link>
+          <Link to="/wishlist" className="flex min-h-11 items-center rounded-full px-4 text-[15px] hover:bg-cream">Wishlist</Link>
+          <button onClick={signOut} className="flex min-h-11 items-center rounded-full px-4 text-left text-[15px] text-muted hover:bg-cream">Sign out</button>
         </nav>
 
         <section className="min-w-0 flex-[999_1_560px]">
           {orders === null && <p className="text-muted">Loading your orders…</p>}
           {orders?.length === 0 && (
-            <div className="border border-line bg-white p-8">
+            <div className="rounded-[28px] bg-cream p-8">
               <h2 className="display text-2xl">No orders yet</h2>
               <p className="mt-2 text-muted">When you place an order, you can track it here from processing to your door.</p>
               <Link to="/shop" className="btn mt-6">Start shopping</Link>
@@ -75,11 +75,11 @@ export default function Account() {
           {active && (
             <>
               <h2 className="display mb-5 text-2xl">Current order</h2>
-              <div className="flex flex-wrap border border-line bg-white">
+              <div className="flex flex-wrap overflow-hidden rounded-[28px] bg-cream">
                 <div className="flex-1 basis-80 border-line p-7 md:border-r">
                   <div className="flex flex-wrap justify-between gap-2">
                     <b className="text-[17px]">{active.order_number}</b>
-                    <span className={`px-2 py-1 text-[11px] font-bold uppercase tracking-[0.08em] ${CHIP[active.status]}`}>{STAGE_LABEL[active.status]}</span>
+                    <span className={`chip ${CHIP[active.status]}`}>{STAGE_LABEL[active.status]}</span>
                   </div>
                   <div className="mt-1.5 text-sm text-muted">Placed {when(active.created_at)} · {naira(active.total)}</div>
                   <ul className="mt-5 flex flex-col gap-1.5 text-sm">
@@ -110,7 +110,7 @@ export default function Account() {
                     <b className="text-[15px]">{o.order_number}</b> · {o.items.length} {o.items.length === 1 ? 'item' : 'items'}
                     <div className="mt-1 text-muted">{when(o.created_at)} · {naira(o.total)}</div>
                   </div>
-                  <span className={`px-2 py-1 text-[11px] font-bold uppercase tracking-[0.08em] ${CHIP[o.status]}`}>{STAGE_LABEL[o.status]}</span>
+                  <span className={`chip ${CHIP[o.status]}`}>{STAGE_LABEL[o.status]}</span>
                 </div>
               ))}
             </>

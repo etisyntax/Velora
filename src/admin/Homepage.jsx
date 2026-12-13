@@ -9,7 +9,7 @@ const EMPTY = { id: null, kicker: '', headline: '', subtext: '', button_text: 'S
 function bannerState(b) {
   const now = new Date()
   if (!b.is_published) return ['Draft', 'bg-[#F1EFEB] text-[#4A453F]']
-  if (b.ends_at && new Date(b.ends_at) <= now) return ['Ended', 'bg-[#F1EFEB] text-muted']
+  if (b.ends_at && new Date(b.ends_at) <= now) return ['Ended', 'bg-paper text-muted']
   if (b.starts_at && new Date(b.starts_at) > now) return ['Scheduled', 'bg-[#FFF1D6] text-[#7A4B00]']
   return ['Live', 'bg-[#E5F0E7] text-ok']
 }
@@ -104,14 +104,14 @@ export default function Homepage() {
                 <h2 className="font-bold">{edit.id ? 'Edit banner' : 'New banner'}</h2>
                 <button type="button" onClick={() => setEdit(null)} className="text-sm underline">Cancel</button>
               </div>
-              <div className="relative aspect-[21/9] overflow-hidden bg-[#2A2724]">
+              <div className="relative aspect-[21/9] overflow-hidden rounded-2xl bg-espresso">
                 {edit.image_url && <img src={edit.image_url} alt="" className="h-full w-full object-cover" />}
                 <label className="absolute inset-0 flex cursor-pointer items-center justify-center text-[13px] uppercase tracking-[0.1em] text-[#BDB7AE] hover:bg-black/20">
                   {uploading ? 'Uploading…' : edit.image_url ? '' : 'Upload campaign image, 2400 × 1030'}
                   <input type="file" accept="image/*" className="sr-only" onChange={upload} />
                 </label>
                 {edit.image_url && (
-                  <label className="absolute bottom-3 right-3 cursor-pointer bg-white px-3 py-2 text-xs font-semibold">
+                  <label className="absolute bottom-3 right-3 cursor-pointer rounded-full bg-cream px-3 py-2 text-xs font-semibold">
                     Replace image<input type="file" accept="image/*" className="sr-only" onChange={upload} />
                   </label>
                 )}
@@ -139,7 +139,7 @@ export default function Homepage() {
                 const [s, cls] = bannerState(b)
                 return (
                   <div key={b.id} className="flex flex-wrap items-center gap-4 border-b border-[#EFEDE9] py-3 last:border-0">
-                    <div className="h-11 w-24 flex-none overflow-hidden bg-[#2A2724]">{b.image_url && <img src={b.image_url} alt="" className="h-full w-full object-cover" />}</div>
+                    <div className="h-11 w-24 flex-none overflow-hidden rounded-xl bg-espresso">{b.image_url && <img src={b.image_url} alt="" className="h-full w-full object-cover" />}</div>
                     <div className="flex-1 basis-40 text-sm">
                       <b>{b.headline}</b>
                       <div className="text-[13px] text-muted">{b.starts_at ? day(b.starts_at) : 'Any time'} to {b.ends_at ? day(b.ends_at) : 'no end'}</div>

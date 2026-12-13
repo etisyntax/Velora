@@ -235,7 +235,7 @@ export default function ProductEdit() {
             </div>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-3">
               {images.map((url, i) => (
-                <div key={url} className={`group relative aspect-[3/4] overflow-hidden bg-stone ${i === 0 ? 'outline outline-2 outline-ink' : ''}`}>
+                <div key={url} className={`group relative aspect-[3/4] overflow-hidden rounded-2xl bg-stone ${i === 0 ? 'outline outline-2 outline-ink' : ''}`}>
                   <img src={url} alt="" className="h-full w-full object-cover" />
                   {i === 0 && <span className="absolute left-1.5 top-1.5 bg-ink px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">Cover</span>}
                   <div className="absolute inset-x-0 bottom-0 flex justify-between bg-white/95 text-xs">
@@ -245,7 +245,7 @@ export default function ProductEdit() {
                   </div>
                 </div>
               ))}
-              <label className="flex aspect-[3/4] cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-[#9A948C] bg-paper text-[13px] hover:border-ink">
+              <label className="flex aspect-[3/4] cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-field bg-paper text-[13px] hover:border-ink">
                 <span className="text-2xl" aria-hidden="true">+</span>
                 {uploading ? 'Uploading…' : 'Upload'}
                 <input type="file" accept="image/*" multiple className="sr-only" onChange={upload} />
@@ -258,7 +258,7 @@ export default function ProductEdit() {
             <div className="text-[13px] font-semibold">Colours</div>
             <div className="mt-2 flex flex-wrap gap-2">
               {colours.map((c) => (
-                <span key={c.name} className="inline-flex h-9 items-center gap-2 border border-field bg-white pl-3 text-[13px]">
+                <span key={c.name} className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-white pl-3 text-[13px]">
                   <span className="h-3.5 w-3.5 rounded-full border border-field" style={{ background: c.hex }} />{c.name}
                   <button type="button" onClick={() => setColours((cs) => cs.filter((x) => x.name !== c.name))} className="h-9 px-2.5" aria-label={`Remove ${c.name}`}>×</button>
                 </span>
@@ -268,14 +268,14 @@ export default function ProductEdit() {
               <label className="sr-only" htmlFor="cname">Colour name</label>
               <input id="cname" className="a-field h-10 w-40" placeholder="Colour name" value={newColour.name} onChange={(e) => setNewColour((c) => ({ ...c, name: e.target.value }))} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addColour())} />
               <label className="sr-only" htmlFor="chex">Swatch colour</label>
-              <input id="chex" type="color" className="h-10 w-12 border border-field bg-white p-1" value={newColour.hex} onChange={(e) => setNewColour((c) => ({ ...c, hex: e.target.value }))} />
+              <input id="chex" type="color" className="h-10 w-12 rounded-xl border border-line bg-white p-1" value={newColour.hex} onChange={(e) => setNewColour((c) => ({ ...c, hex: e.target.value }))} />
               <button type="button" onClick={addColour} className="a-btn-ghost h-10">Add colour</button>
             </div>
 
             <div className="mt-5 text-[13px] font-semibold">Sizes</div>
             <div className="mt-2 flex flex-wrap gap-2">
               {sizes.map((s) => (
-                <span key={s} className="inline-flex h-9 items-center border border-field bg-white pl-3 text-[13px]">
+                <span key={s} className="inline-flex h-9 items-center rounded-full border border-line bg-white pl-3 text-[13px]">
                   {s}
                   <button type="button" onClick={() => setSizes((ss) => ss.filter((x) => x !== s))} className="h-9 px-2.5" aria-label={`Remove size ${s}`}>×</button>
                 </span>
@@ -311,7 +311,7 @@ export default function ProductEdit() {
                           {sizes.map((s) => {
                             const k = key(c.name, s)
                             const v = parseInt(stock[k], 10) || 0
-                            const cls = v === 0 ? 'bg-[#F1EFEB] text-muted' : v <= threshold ? 'border-accent font-bold text-accent' : ''
+                            const cls = v === 0 ? 'bg-paper text-muted' : v <= threshold ? 'border-accent font-bold text-accent' : ''
                             return (
                               <td key={s} className="px-2 py-2">
                                 <input
@@ -319,7 +319,7 @@ export default function ProductEdit() {
                                   inputMode="numeric"
                                   value={stock[k] ?? 0}
                                   onChange={(e) => setStock((st) => ({ ...st, [k]: e.target.value.replace(/[^0-9]/g, '') }))}
-                                  className={`h-10 w-full min-w-14 border border-field text-center text-sm ${cls}`}
+                                  className={`num h-10 w-full min-w-14 rounded-xl border border-line text-center text-sm ${cls}`}
                                 />
                               </td>
                             )
@@ -360,7 +360,7 @@ export default function ProductEdit() {
             <label className="label">Low stock warning at<input className="a-field" inputMode="numeric" value={form.low_stock_threshold} onChange={set('low_stock_threshold')} /></label>
           </section>
           {!isNew && (
-            <button type="button" onClick={remove} className="h-11 border border-accent text-[13px] font-semibold uppercase tracking-[0.08em] text-accent hover:bg-accent hover:text-white">
+            <button type="button" onClick={remove} className="h-11 rounded-full border border-accent text-sm font-semibold text-accent hover:bg-accent hover:text-cream">
               Delete product
             </button>
           )}

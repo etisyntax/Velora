@@ -61,11 +61,11 @@ export default function Orders() {
       <PageHead title="Orders" sub={orders ? `${orders.filter((o) => ['processing', 'confirmed'].includes(o.status)).length} need action` : 'Loading'} />
 
       <div className="mt-6 flex flex-wrap items-start gap-4">
-        <div className="a-card min-w-0 flex-[999_1_520px] p-0">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
+        <div className="a-card min-w-0 flex-[999_1_520px] overflow-hidden p-0">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-3 py-3 md:px-4">
             <div className="flex flex-wrap gap-1" role="tablist">
               {TABS.map((t) => (
-                <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`h-10 px-3 text-sm ${tab === t ? 'bg-ink font-semibold text-white' : 'hover:bg-[#F3F1EE]'}`}>
+                <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`h-9 rounded-full px-3 text-sm transition-colors ${tab === t ? 'bg-ink font-semibold text-cream' : 'hover:bg-paper'}`}>
                   {t === 'all' ? 'All' : STAGE_LABEL[t]} ({count(t)})
                 </button>
               ))}
@@ -89,7 +89,7 @@ export default function Orders() {
                 {list.map((o) => {
                   const on = o.id === selectedId
                   return (
-                    <tr key={o.id} onClick={() => pick(o)} className={`cursor-pointer ${on ? 'bg-[#FAF6F0]' : 'hover:bg-[#FBFAF8]'}`}>
+                    <tr key={o.id} onClick={() => pick(o)} className={`cursor-pointer ${on ? 'bg-paper' : 'hover:bg-paper/60'}`}>
                       <th scope="row" className="font-semibold" style={on ? { boxShadow: 'inset 3px 0 0 #111' } : undefined}>
                         <button type="button" onClick={() => pick(o)} className="font-semibold underline-offset-2 hover:underline">{o.order_number}</button>
                       </th>
@@ -147,7 +147,7 @@ export default function Orders() {
                       key={s}
                       aria-pressed={on}
                       onClick={() => setDraft((d) => ({ ...d, status: s }))}
-                      className={`flex min-h-11 items-center gap-3 border px-3 text-left text-sm ${on ? 'border-ink bg-ink font-semibold text-white' : 'border-line bg-white'} ${!on && !done ? 'text-muted' : ''}`}
+                      className={`flex min-h-11 items-center gap-3 rounded-2xl border px-3.5 text-left text-sm transition-colors ${on ? 'border-ink bg-ink font-semibold text-cream' : 'border-line bg-white'} ${!on && !done ? 'text-muted' : ''}`}
                     >
                       <span className={`h-3 w-3 rounded-full ${on ? 'bg-white' : done ? 'bg-ink' : 'border-2 border-field'}`} />
                       {STAGE_LABEL[s]}
@@ -155,7 +155,7 @@ export default function Orders() {
                     </button>
                   )
                 })}
-                <button type="button" onClick={() => setDraft((d) => ({ ...d, status: 'cancelled' }))} className={`mt-1 min-h-10 border text-[13px] ${draft.status === 'cancelled' ? 'border-accent bg-accent text-white' : 'border-line text-accent'}`}>
+                <button type="button" onClick={() => setDraft((d) => ({ ...d, status: 'cancelled' }))} className={`mt-1 min-h-10 rounded-2xl border text-[13px] ${draft.status === 'cancelled' ? 'border-accent bg-accent text-cream' : 'border-line text-accent'}`}>
                   Cancel order
                 </button>
               </div>
