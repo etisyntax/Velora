@@ -15,6 +15,10 @@ const NAV = [
   { to: '/shop?sale=1', label: 'Sale', accent: true },
 ]
 
+// Laptop header shows only the main three; the rest sit under More
+const MAIN = [NAV[1], NAV[2], NAV[5]]
+const MORE = [NAV[0], NAV[3], NAV[4], { to: '/shop', label: 'Shop everything' }]
+
 function Ticker() {
   const items = ['Free delivery over ₦100,000', 'Easy returns within 14 days', 'First order? VELORA10 for 10% off', 'Secure checkout with Paystack']
   return (
@@ -85,18 +89,27 @@ function Header() {
             <button className="-ml-2 flex h-11 w-11 items-center justify-center rounded-full lg:hidden" aria-label="Open menu" onClick={() => setOpen(true)}>
               <Icon name="menu" size={22} />
             </button>
-            <nav className="hidden gap-7 text-[13px] font-medium lg:flex" aria-label="Main">
-              {NAV.map((n) => (
-                <Link
-                  key={n.label}
-                  to={n.to}
-                  className={`relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300 ${
-                    current === n.to ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'
-                  } ${n.accent ? 'text-accent' : ''}`}
-                >
+            <nav className="hidden items-center gap-1 text-[13px] font-medium lg:flex" aria-label="Main">
+              {MAIN.map((n) => (
+                <Link key={n.label} to={n.to} className={`rounded-full px-3.5 py-2 transition-colors hover:bg-cream ${current === n.to ? 'bg-cream' : ''} ${n.accent ? 'text-accent' : ''}`}>
                   {n.label}
                 </Link>
               ))}
+              <div className="group relative">
+                <button className="flex items-center gap-1.5 rounded-full px-3.5 py-2 transition-colors hover:bg-cream group-focus-within:bg-cream" aria-haspopup="true">
+                  More
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true" className="transition-transform group-hover:rotate-180"><path d="M6 9l6 6 6-6" /></svg>
+                </button>
+                <div className="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <div className="w-56 rounded-2xl bg-cream p-2 shadow-[0_18px_40px_rgba(20,17,16,0.12)]">
+                    {MORE.map((n) => (
+                      <Link key={n.label} to={n.to} className="flex items-center justify-between rounded-xl px-3 py-2.5 hover:bg-paper">
+                        {n.label}<Icon name="arrow" size={14} />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </nav>
           </div>
 
