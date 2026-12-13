@@ -194,7 +194,7 @@ function Footer() {
       </div>
       <div className="wrap flex flex-wrap justify-between gap-2 py-6 text-[12px] text-[#8C8278]">
         <span>© 2026 VELORA. All rights reserved.</span>
-        <span>Made in Abuja</span>
+        <span>Made in Abuja · Photos from <a href="https://unsplash.com" target="_blank" rel="noreferrer" className="underline hover:text-brass">Unsplash</a></span>
       </div>
     </footer>
   )

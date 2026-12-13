@@ -5,6 +5,7 @@ import ProductCard, { CardSkeleton, ImageSlot } from '../components/ProductCard'
 import Reveal from '../components/Reveal'
 import { fetchProducts, fetchSetting } from '../lib/api'
 import { supabase } from '../lib/supabase'
+import { STOCK } from '../lib/stock'
 
 const CATEGORIES = [
   { label: 'Women', to: '/shop?gender=women' },
@@ -74,7 +75,7 @@ export default function Home() {
     subtext: banner?.subtext || 'Heavy knits, soft tailoring and leather that softens with you. Built for long days and later nights.',
     button: banner?.button_text || 'Shop the collection',
     link: banner?.button_link || '/shop',
-    image: banner?.image_url || null,
+    image: banner?.image_url || STOCK.hero,
   }
 
   return (
@@ -112,7 +113,7 @@ export default function Home() {
         <div className="no-scrollbar flex gap-4 overflow-x-auto px-4">
           {CATEGORIES.map((c, i) => (
             <Link key={c.label} to={c.to} className="rise flex w-[74px] flex-none flex-col items-center gap-2" style={{ animationDelay: `${i * 60}ms` }}>
-              <div className="h-[74px] w-[74px] overflow-hidden rounded-full"><ImageSlot alt={c.label} label="" /></div>
+              <div className="h-[74px] w-[74px] overflow-hidden rounded-full"><ImageSlot src={STOCK.categories[c.label]} alt={c.label} label="" /></div>
               <span className="text-[13px] font-medium">{c.label}</span>
             </Link>
           ))}
@@ -128,7 +129,7 @@ export default function Home() {
           {CATEGORIES.map((c, i) => (
             <Reveal key={c.label} delay={i * 80}>
               <Link to={c.to} className="group relative block aspect-[4/5] overflow-hidden rounded-[24px]">
-                <ImageSlot alt={c.label} label="" className="transition-transform duration-700 group-hover:scale-[1.05]" />
+                <ImageSlot src={STOCK.categories[c.label]} alt={c.label} label="" className="transition-transform duration-700 group-hover:scale-[1.05]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                 <div className="absolute inset-x-5 bottom-5 flex items-center justify-between text-cream">
                   <span className="display text-2xl">{c.label}</span>
@@ -160,7 +161,7 @@ export default function Home() {
       <section className="wrap pt-20 md:pt-28">
         <div className="grid overflow-hidden rounded-[28px] bg-espresso text-cream md:grid-cols-2 md:rounded-[36px]">
           <Reveal className="aspect-[4/3] md:aspect-auto md:min-h-[560px]">
-            <ImageSlot alt="Soft tailoring" label="Editorial image" dark />
+            <ImageSlot src={STOCK.editorial} alt="Soft tailoring" label="Editorial image" dark />
           </Reveal>
           <Reveal className="flex flex-col justify-center p-7 md:p-16" delay={120}>
             <div className="kicker text-brass">The edit</div>
