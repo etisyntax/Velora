@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import useLock from '../lib/useLock'
 import { supabase } from '../lib/supabase'
 import { naira } from '../lib/store'
 import { CHIP, STAGES, STAGE_LABEL, day, when } from '../lib/orders'
@@ -14,6 +15,7 @@ export default function Orders() {
   const [draft, setDraft] = useState(null)
   const [saving, setSaving] = useState(false)
   const [msg, setMsg] = useState(null)
+  const lock = useLock()
 
   function load() {
     return supabase
@@ -164,7 +166,7 @@ export default function Orders() {
                 <label className="label">Tracking no.<input className="a-field" value={draft.tracking_number} onChange={(e) => setDraft((d) => ({ ...d, tracking_number: e.target.value }))} /></label>
               </div>
               {msg && <p className={`mt-3 text-sm font-semibold ${msg.ok ? 'text-ok' : 'text-accent'}`} role="status">{msg.text}</p>}
-              <button onClick={save} disabled={saving} className="a-btn mt-4 h-12 w-full">{saving ? 'Saving…' : 'Save status'}</button>
+              <button onClick={lock(save)} disabled={saving} className="a-btn mt-4 h-12 w-full">{saving ? 'Saving…' : 'Save status'}</button>
             </>
           )}
         </aside>

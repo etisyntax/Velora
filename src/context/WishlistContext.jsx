@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from './AuthContext'
 
@@ -9,6 +9,7 @@ const WishlistContext = createContext(null)
 export function WishlistProvider({ children }) {
   const { user } = useAuth()
   const [ids, setIds] = useState(new Set())
+  const pending = useRef(new Set())
 
   useEffect(() => {
     if (!user) {
@@ -25,16 +26,22 @@ export function WishlistProvider({ children }) {
   const toggle = useCallback(
     async (productId) => {
       if (!user) return false
-      if (ids.has(productId)) {
-        setIds((s) => {
-          const n = new Set(s)
-          n.delete(productId)
-          return n
-        })
-        await supabase.from('wishlist_items').delete().eq('product_id', productId)
-      } else {
-        setIds((s) => new Set(s).add(productId))
-        await supabase.from('wishlist_items').insert({ user_id: user.id, product_id: productId })
+      if (pending.current.has(productId)) return true // a change is already on its way
+      pending.current.add(productId)
+      try {
+        if (ids.has(productId)) {
+          setIds((s) => {
+            const n = new Set(s)
+            n.delete(productId)
+            return n
+          })
+          await supabase.from('wishlist_items').delete().eq('product_id', productId)
+        } else {
+          setIds((s) => new Set(s).add(productId))
+          await supabase.from('wishlist_items').insert({ user_id: user.id, product_id: productId })
+        }
+      } finally {
+        pending.current.delete(productId)
       }
       return true
     },

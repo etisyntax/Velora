@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import useLock from '../lib/useLock'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { sortSizes } from '../lib/store'
@@ -39,6 +40,7 @@ export default function ProductEdit() {
   const [saving, setSaving] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [msg, setMsg] = useState(null)
+  const lock = useLock()
   const [folder] = useState(() => (isNew ? crypto.randomUUID() : id))
 
   useEffect(() => {
@@ -192,7 +194,7 @@ export default function ProductEdit() {
   const threshold = Number(form.low_stock_threshold) || 0
 
   return (
-    <form onSubmit={save}>
+    <form onSubmit={lock(save)}>
       <Link to="/admin/products" className="text-sm">← Products</Link>
       <div className="mt-3">
         <PageHead title={isNew ? 'New product' : form.name || 'Product'}>
@@ -360,7 +362,7 @@ export default function ProductEdit() {
             <label className="label">Low stock warning at<input className="a-field" inputMode="numeric" value={form.low_stock_threshold} onChange={set('low_stock_threshold')} /></label>
           </section>
           {!isNew && (
-            <button type="button" onClick={remove} className="h-11 rounded-full border border-accent text-sm font-semibold text-accent hover:bg-accent hover:text-cream">
+            <button type="button" onClick={lock(remove)} className="h-11 rounded-full border border-accent text-sm font-semibold text-accent hover:bg-accent hover:text-cream">
               Delete product
             </button>
           )}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import useLock from '../lib/useLock'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { day } from '../lib/orders'
@@ -24,6 +25,7 @@ export default function Homepage() {
   const [products, setProducts] = useState([])
   const [msg, setMsg] = useState(null)
   const [uploading, setUploading] = useState(false)
+  const lock = useLock()
 
   const loadBanners = () => supabase.from('banners').select('*').order('sort_order').order('created_at').then(({ data }) => setBanners(data || []))
   const loadProducts = () => supabase.from('products').select('id, name, is_featured, is_new, status').eq('status', 'active').order('name').then(({ data }) => setProducts(data || []))
@@ -99,7 +101,7 @@ export default function Homepage() {
       <div className="mt-6 flex flex-wrap items-start gap-4">
         <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-4">
           {edit ? (
-            <form onSubmit={saveBanner} className="a-card">
+            <form onSubmit={lock(saveBanner)} className="a-card">
               <div className="mb-4 flex justify-between gap-2">
                 <h2 className="font-bold">{edit.id ? 'Edit banner' : 'New banner'}</h2>
                 <button type="button" onClick={() => setEdit(null)} className="text-sm underline">Cancel</button>
@@ -165,7 +167,7 @@ export default function Homepage() {
                 {codes.map((c) => <option key={c.code} value={c.code}>{c.code}</option>)}
               </select>
             </label>
-            <button onClick={savePromo} className="a-btn mt-4 w-full">Save promo strip</button>
+            <button onClick={lock(savePromo)} className="a-btn mt-4 w-full">Save promo strip</button>
           </section>
           <section className="a-card">
             <div className="flex items-baseline justify-between">

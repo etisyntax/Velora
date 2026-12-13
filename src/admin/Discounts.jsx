@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import useLock from '../lib/useLock'
 import { supabase } from '../lib/supabase'
 import { naira } from '../lib/store'
 import { day } from '../lib/orders'
@@ -20,6 +21,7 @@ export default function Discounts() {
   const [form, setForm] = useState(EMPTY)
   const [msg, setMsg] = useState(null)
   const [saving, setSaving] = useState(false)
+  const lock = useLock()
 
   const load = () =>
     supabase.from('discount_codes').select('*').order('created_at', { ascending: false }).then(({ data }) => setCodes(data || []))
@@ -108,7 +110,7 @@ export default function Discounts() {
           </div>
         </div>
 
-        <form onSubmit={create} className="a-card flex flex-1 basis-80 flex-col gap-3.5">
+        <form onSubmit={lock(create)} className="a-card flex flex-1 basis-80 flex-col gap-3.5">
           <h2 className="font-bold">Create a code</h2>
           <label className="label">Code<input className="a-field font-display font-bold uppercase tracking-[0.08em]" required value={form.code} onChange={set('code')} placeholder="SUMMER15" /></label>
           <div className="grid grid-cols-2 gap-3">

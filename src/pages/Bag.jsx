@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import useLock from '../lib/useLock'
 import { Link } from 'react-router-dom'
 import { ImageSlot } from '../components/ProductCard'
 import { useCart } from '../context/CartContext'
@@ -10,6 +11,7 @@ export default function Bag() {
   const [codeInput, setCodeInput] = useState(cart.code?.code || '')
   const [codeMsg, setCodeMsg] = useState(null)
   const [checking, setChecking] = useState(false)
+  const lock = useLock()
 
   // Get the latest stock for everything in the bag
   useEffect(() => {
@@ -114,7 +116,7 @@ export default function Bag() {
 
         <aside className="w-full max-w-[440px] flex-1 basis-[360px] rounded-[28px] bg-cream p-6 md:p-8 lg:sticky lg:top-24">
           <h2 className="display mb-5 text-2xl">Order summary</h2>
-          <form onSubmit={apply}>
+          <form onSubmit={lock(apply)}>
             <label htmlFor="promo" className="kicker mb-2.5 block">Promo code</label>
             <div className="flex">
               <input id="promo" value={codeInput} onChange={(e) => setCodeInput(e.target.value)} placeholder="Enter code" className="field min-w-0 flex-1 rounded-r-none border-r-0 uppercase" />

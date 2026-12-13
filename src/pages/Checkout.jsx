@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import useLock from '../lib/useLock'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import Icon from '../components/Icon'
 import { ImageSlot } from '../components/ProductCard'
@@ -18,6 +19,7 @@ export default function Checkout() {
   const [delivery, setDelivery] = useState('standard')
   const [step, setStep] = useState('idle') // idle, creating, paying, verifying
   const [msg, setMsg] = useState(null)
+  const lock = useLock()
 
   // Fill in what we already know about the customer
   useEffect(() => {
@@ -99,7 +101,7 @@ export default function Checkout() {
       <h1 className="display mt-4 text-[44px] leading-none md:text-[64px]">Checkout</h1>
 
       <div className="mt-8 flex flex-wrap items-start gap-6 lg:gap-10">
-        <form id="checkout" onSubmit={pay} className="flex min-w-0 flex-[999_1_560px] flex-col gap-4">
+        <form id="checkout" onSubmit={lock(pay)} className="flex min-w-0 flex-[999_1_560px] flex-col gap-4">
           <section className="rounded-[28px] bg-cream p-5 md:p-8">
             <h2 className="font-display text-xl font-extrabold">Contact</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">

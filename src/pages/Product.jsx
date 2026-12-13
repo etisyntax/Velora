@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import ProductCard, { HeartButton, ImageSlot } from '../components/ProductCard'
 import { useCart } from '../context/CartContext'
@@ -26,6 +26,7 @@ export default function Product() {
   const [size, setSize] = useState(null)
   const [imageIndex, setImageIndex] = useState(0)
   const [added, setAdded] = useState(false)
+  const lastAdd = useRef(0)
 
   useEffect(() => {
     setProduct(undefined)
@@ -79,6 +80,9 @@ export default function Product() {
 
   function addToBag() {
     if (!canAdd || atLimit) return
+    // A double tap should add one item, not two
+    if (Date.now() - lastAdd.current < 800) return
+    lastAdd.current = Date.now()
     cart.add({
       variantId: selected.id,
       productId: product.id,

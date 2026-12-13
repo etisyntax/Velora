@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import useLock from '../lib/useLock'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
@@ -10,6 +11,7 @@ export default function SignIn() {
   const [form, setForm] = useState({ first: '', last: '', email: '', password: '' })
   const [msg, setMsg] = useState(null)
   const [busy, setBusy] = useState(false)
+  const lock = useLock()
 
   // Once signed in: admins go to the dashboard, customers to their account
   useEffect(() => {
@@ -55,7 +57,7 @@ export default function SignIn() {
           <button role="tab" aria-selected={!up} className={tab(!up)} onClick={() => { setMode('in'); setMsg(null) }}>Sign in</button>
           <button role="tab" aria-selected={up} className={tab(up)} onClick={() => { setMode('up'); setMsg(null) }}>Create account</button>
         </div>
-        <form onSubmit={submit} className="flex flex-col gap-4">
+        <form onSubmit={lock(submit)} className="flex flex-col gap-4">
           {up && (
             <div className="grid grid-cols-2 gap-3">
               <label className="label">First name<input className="field font-normal" required value={form.first} onChange={change('first')} autoComplete="given-name" /></label>
