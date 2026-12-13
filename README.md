@@ -24,8 +24,10 @@ A premium fashion online store for young adults: clothing, footwear and accessor
 - Customers with order counts and spend
 - Homepage banners with scheduling, promo strip and featured products
 
-**Coming next**
-- Checkout with Paystack (test mode), order creation, stock holding and payment verification
+**Checkout (built)**
+- Paystack payments (test mode) with server side verification in a Supabase Edge Function
+- Prices, promo codes and stock are checked by the database at checkout, and stock is held while the customer pays
+- Unpaid orders release their stock automatically after 30 minutes
 
 ## Tech stack
 

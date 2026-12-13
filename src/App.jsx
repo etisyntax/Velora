@@ -9,6 +9,7 @@ import Wishlist from './pages/Wishlist'
 import SignIn from './pages/SignIn'
 import Account from './pages/Account'
 import Checkout from './pages/Checkout'
+import OrderConfirmed from './pages/OrderConfirmed'
 
 // The admin is loaded only when someone opens it, so shoppers never download it
 const AdminLayout = lazy(() => import('./admin/AdminLayout'))
@@ -43,6 +44,7 @@ export default function App() {
           <Route path="signin" element={<SignIn />} />
           <Route path="account" element={<Account />} />
           <Route path="checkout" element={<Checkout />} />
+          <Route path="order/:number" element={<OrderConfirmed />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="admin" element={<AdminLayout />}>
