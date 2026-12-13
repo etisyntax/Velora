@@ -163,9 +163,9 @@ export default function Home() {
           <Reveal className="aspect-[4/3] md:aspect-auto md:min-h-[560px]">
             <ImageSlot src={STOCK.editorial} alt="Soft tailoring" label="Editorial image" dark />
           </Reveal>
-          <Reveal className="flex flex-col justify-center p-7 md:p-16" delay={120}>
+          <Reveal className="flex min-w-0 flex-col justify-center p-7 md:p-10 lg:p-16" delay={120}>
             <div className="kicker text-brass">The edit</div>
-            <h2 className="display mb-5 mt-4 text-[44px] leading-[0.9] md:text-7xl">Soft<br />tailoring</h2>
+            <h2 className="display mb-5 mt-4 text-[clamp(32px,10vw,44px)] leading-[0.9] [overflow-wrap:anywhere] md:text-[clamp(36px,4.6vw,72px)]">Soft<br />tailoring</h2>
             <p className="mb-8 max-w-md text-[15px] leading-relaxed text-[#C9BFB2] md:text-[17px]">
               Unlined blazers, relaxed trousers and shirts cut to move. Pieces that work for the office on Friday and dinner on Saturday.
             </p>
