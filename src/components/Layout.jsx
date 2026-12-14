@@ -190,10 +190,7 @@ function Footer() {
           </div>
         </div>
       </div>
-      <div className="mt-14 overflow-hidden border-t border-white/10 pt-6 md:mt-20">
-        <div className="wrap font-display text-[22vw] font-normal leading-[0.78] tracking-[-0.04em] text-[#2E2520] lg:text-[17vw]" aria-hidden="true">Velora</div>
-      </div>
-      <div className="wrap flex flex-wrap justify-between gap-2 py-6 text-[12px] text-[#8C8278]">
+      <div className="wrap mt-14 flex flex-wrap justify-between gap-2 border-t border-white/10 py-6 text-[12px] text-[#8C8278] md:mt-20">
         <span>© 2026 VELORA. All rights reserved.</span>
         <span>Made in Abuja · Photos from <a href="https://unsplash.com" target="_blank" rel="noreferrer" className="underline hover:text-brass">Unsplash</a></span>
       </div>
