@@ -103,7 +103,7 @@ export default function Checkout() {
       <div className="mt-8 flex flex-wrap items-start gap-6 lg:gap-10">
         <form id="checkout" onSubmit={lock(pay)} className="flex min-w-0 flex-[999_1_560px] flex-col gap-4">
           <section className="rounded-[28px] bg-cream p-5 md:p-8">
-            <h2 className="font-display text-xl font-extrabold">Contact</h2>
+            <h2 className="font-display text-xl font-normal">Contact</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <label className="label">Full name<input className="field font-normal" required value={form.name} onChange={set('name')} autoComplete="name" /></label>
               <label className="label">Phone number<input className="field font-normal" required type="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" placeholder="0803 000 0000" /></label>
@@ -112,7 +112,7 @@ export default function Checkout() {
           </section>
 
           <section className="rounded-[28px] bg-cream p-5 md:p-8">
-            <h2 className="font-display text-xl font-extrabold">Delivery address</h2>
+            <h2 className="font-display text-xl font-normal">Delivery address</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <label className="label sm:col-span-2">Street address<input className="field font-normal" required value={form.address} onChange={set('address')} autoComplete="street-address" placeholder="House number and street" /></label>
               <label className="label">City<input className="field font-normal" required value={form.city} onChange={set('city')} autoComplete="address-level2" /></label>
@@ -125,7 +125,7 @@ export default function Checkout() {
           </section>
 
           <section className="rounded-[28px] bg-cream p-5 md:p-8">
-            <h2 className="font-display text-xl font-extrabold">Delivery method</h2>
+            <h2 className="font-display text-xl font-normal">Delivery method</h2>
             <div className="mt-5 flex flex-col gap-3">
               {[
                 { id: 'standard', title: 'Standard', sub: '2 to 4 working days', fee: deliveryFee(cart.subtotal, 'standard', cart.code?.free_shipping) },
@@ -142,7 +142,7 @@ export default function Checkout() {
         </form>
 
         <aside className="w-full max-w-[440px] flex-1 basis-[340px] rounded-[28px] bg-cream p-5 md:p-8 lg:sticky lg:top-24">
-          <h2 className="font-display text-xl font-extrabold">Your order</h2>
+          <h2 className="font-display text-xl font-normal">Your order</h2>
           <div className="mt-5 flex flex-col gap-4">
             {cart.items.map((i) => (
               <div key={i.variantId} className="flex items-center gap-3">

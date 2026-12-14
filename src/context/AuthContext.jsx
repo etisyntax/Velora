@@ -14,7 +14,11 @@ export function AuthProvider({ children }) {
       setSession(data.session)
       setLoading(false)
     })
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => setSession(s))
+    // Hand the new session to React on the next tick. Running work inside this
+    // callback can stall Supabase's auth lock and leave the page waiting.
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
+      setTimeout(() => setSession(s), 0)
+    })
     return () => sub.subscription.unsubscribe()
   }, [])
 
@@ -23,12 +27,17 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     if (!userId) return
     let cancelled = false
+    // Never leave the page waiting forever if the profile request hangs
+    const giveUp = setTimeout(() => {
+      if (!cancelled) setProfileFor(userId)
+    }, 8000)
     supabase
       .from('profiles')
       .select('*')
       .eq('id', userId)
       .maybeSingle()
       .then(({ data, error }) => {
+        clearTimeout(giveUp)
         if (cancelled) return
         if (error) console.warn('Could not load profile:', error.message)
         setProfile(data)
@@ -36,6 +45,7 @@ export function AuthProvider({ children }) {
       })
     return () => {
       cancelled = true
+      clearTimeout(giveUp)
     }
   }, [userId])
 

@@ -1,4 +1,6 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import lazyPage from './lib/lazyPage'
+import ErrorBoundary from './components/ErrorBoundary'
 import { Link, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
@@ -12,14 +14,14 @@ import Checkout from './pages/Checkout'
 import OrderConfirmed from './pages/OrderConfirmed'
 
 // The admin is loaded only when someone opens it, so shoppers never download it
-const AdminLayout = lazy(() => import('./admin/AdminLayout'))
-const Overview = lazy(() => import('./admin/Overview'))
-const AdminProducts = lazy(() => import('./admin/Products'))
-const ProductEdit = lazy(() => import('./admin/ProductEdit'))
-const AdminOrders = lazy(() => import('./admin/Orders'))
-const Customers = lazy(() => import('./admin/Customers'))
-const Discounts = lazy(() => import('./admin/Discounts'))
-const Homepage = lazy(() => import('./admin/Homepage'))
+const AdminLayout = lazyPage(() => import('./admin/AdminLayout'))
+const Overview = lazyPage(() => import('./admin/Overview'))
+const AdminProducts = lazyPage(() => import('./admin/Products'))
+const ProductEdit = lazyPage(() => import('./admin/ProductEdit'))
+const AdminOrders = lazyPage(() => import('./admin/Orders'))
+const Customers = lazyPage(() => import('./admin/Customers'))
+const Discounts = lazyPage(() => import('./admin/Discounts'))
+const Homepage = lazyPage(() => import('./admin/Homepage'))
 
 function NotFound() {
   return (
@@ -33,6 +35,7 @@ function NotFound() {
 
 export default function App() {
   return (
+    <ErrorBoundary>
     <Suspense fallback={<div className="p-10 text-muted">Loading…</div>}>
       <Routes>
         <Route element={<Layout />}>
@@ -58,5 +61,6 @@ export default function App() {
         </Route>
       </Routes>
     </Suspense>
+    </ErrorBoundary>
   )
 }

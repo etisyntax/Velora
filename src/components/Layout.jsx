@@ -46,13 +46,14 @@ function MenuDrawer({ open, onClose }) {
       <button className="page absolute inset-0 h-full w-full bg-ink/40" aria-label="Close menu" onClick={onClose} />
       <aside className="drawer-left absolute left-0 top-0 flex h-full w-[86%] max-w-sm flex-col bg-paper">
         <div className="flex items-center justify-between px-5 py-4">
-          <span className="font-display text-xl font-extrabold tracking-[0.24em]">VELORA</span>
+          <span className="font-display text-xl font-normal tracking-[0.24em]">VELORA</span>
           <button onClick={onClose} aria-label="Close menu" className="flex h-11 w-11 items-center justify-center rounded-full bg-cream"><Icon name="close" /></button>
         </div>
         <nav className="flex flex-col px-5 pt-4" aria-label="Categories">
           {NAV.map((n, i) => (
-            <Link key={n.label} to={n.to} onClick={onClose} className={`rise flex items-center justify-between border-b border-line py-4 font-display text-[28px] font-extrabold uppercase tracking-[-0.02em] ${n.accent ? 'text-accent' : ''}`} style={{ animationDelay: `${120 + i * 45}ms` }}>
-              {n.label}<Icon name="arrow" size={18} />
+            <Link key={n.label} to={n.to} onClick={onClose} className={`rise group flex items-baseline gap-4 border-b border-line py-4 ${n.accent ? 'text-accent' : ''}`} style={{ animationDelay: `${120 + i * 45}ms` }}>
+              <span className="num w-6 text-[11px] text-muted">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-display text-[32px] leading-none tracking-[-0.02em] transition-transform duration-300 group-hover:translate-x-1 group-hover:italic">{n.label}</span>
             </Link>
           ))}
         </nav>
@@ -113,7 +114,7 @@ function Header() {
             </nav>
           </div>
 
-          <Link to="/" aria-label="VELORA home" className={`font-display font-extrabold tracking-[0.26em] transition-all duration-300 ${scrolled ? 'text-xl' : 'text-[22px] md:text-[26px]'}`} style={{ paddingLeft: '0.26em' }}>
+          <Link to="/" aria-label="VELORA home" className={`font-display font-normal tracking-[0.26em] transition-all duration-300 ${scrolled ? 'text-xl' : 'text-[22px] md:text-[26px]'}`} style={{ paddingLeft: '0.26em' }}>
             VELORA
           </Link>
 
@@ -165,7 +166,7 @@ function Footer() {
     <footer className="mt-24 rounded-t-[32px] bg-espresso pb-28 text-[#E9E1D4] md:mt-32 md:rounded-t-[48px] lg:pb-0">
       <div className="wrap flex flex-wrap justify-between gap-12 pt-14 md:pt-20">
         <div className="max-w-md flex-1 basis-80">
-          <div className="font-display text-3xl font-extrabold uppercase tracking-[-0.02em] text-cream md:text-4xl">Dressed for<br />the long days.</div>
+          <div className="font-display text-3xl font-normal tracking-[-0.02em] text-cream md:text-4xl">Dressed for<br />the long days.</div>
           <p className="mt-4 text-[15px] leading-relaxed text-[#B8AEA2]">New drops, early access to sales and the occasional good playlist.</p>
           <form className="mt-6 flex rounded-full bg-[#2E2520] p-1.5" onSubmit={(e) => e.preventDefault()}>
             <label htmlFor="newsletter" className="sr-only">Email address</label>
@@ -190,7 +191,7 @@ function Footer() {
         </div>
       </div>
       <div className="mt-14 overflow-hidden border-t border-white/10 pt-6 md:mt-20">
-        <div className="wrap font-display text-[22vw] font-extrabold uppercase leading-[0.78] tracking-[-0.04em] text-[#2E2520] lg:text-[17vw]" aria-hidden="true">Velora</div>
+        <div className="wrap font-display text-[22vw] font-normal leading-[0.78] tracking-[-0.04em] text-[#2E2520] lg:text-[17vw]" aria-hidden="true">Velora</div>
       </div>
       <div className="wrap flex flex-wrap justify-between gap-2 py-6 text-[12px] text-[#8C8278]">
         <span>© 2026 VELORA. All rights reserved.</span>

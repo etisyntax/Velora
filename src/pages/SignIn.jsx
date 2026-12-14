@@ -11,6 +11,7 @@ export default function SignIn() {
   const [form, setForm] = useState({ first: '', last: '', email: '', password: '' })
   const [msg, setMsg] = useState(null)
   const [busy, setBusy] = useState(false)
+  const [showPw, setShowPw] = useState(false)
   const lock = useLock()
 
   // Once signed in: admins go to the dashboard, customers to their account
@@ -65,7 +66,21 @@ export default function SignIn() {
             </div>
           )}
           <label className="label">Email address<input className="field font-normal" type="email" required value={form.email} onChange={change('email')} autoComplete="email" placeholder="you@example.com" /></label>
-          <label className="label">Password<input className="field font-normal" type="password" required minLength={8} value={form.password} onChange={change('password')} autoComplete={up ? 'new-password' : 'current-password'} placeholder="At least 8 characters" /></label>
+          <label className="label">
+            Password
+            <div className="relative">
+              <input className="field pr-20 font-normal" type={showPw ? 'text' : 'password'} required minLength={8} value={form.password} onChange={change('password')} autoComplete={up ? 'new-password' : 'current-password'} placeholder="At least 8 characters" />
+              <button
+                type="button"
+                onClick={() => setShowPw((v) => !v)}
+                aria-label={showPw ? 'Hide password' : 'Show password'}
+                aria-pressed={showPw}
+                className="absolute inset-y-0 right-1.5 my-auto h-9 rounded-full px-3.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-muted transition-colors hover:bg-stone hover:text-ink"
+              >
+                {showPw ? 'Hide' : 'Show'}
+              </button>
+            </div>
+          </label>
           {!up && (
             <div className="text-right text-sm">
               <button type="button" onClick={forgot} className="underline">Forgot password?</button>

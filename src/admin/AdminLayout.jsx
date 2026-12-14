@@ -71,7 +71,7 @@ export default function AdminLayout() {
       <aside className="hidden w-[264px] flex-none flex-col bg-ink p-4 text-[#E9E1D4] lg:flex">
         <div className="sticky top-4 flex min-h-[calc(100vh-2rem)] flex-col">
           <Link to="/admin" className="flex items-center gap-2.5 px-3 pb-8 pt-3">
-            <span className="font-display text-[21px] font-extrabold tracking-[0.24em] text-cream">VELORA</span>
+            <span className="font-display text-[21px] font-normal tracking-[0.24em] text-cream">VELORA</span>
             <span className="pill bg-brass text-ink">Admin</span>
           </Link>
           <nav className="flex flex-col gap-6" aria-label="Admin">
@@ -116,7 +116,7 @@ export default function AdminLayout() {
       {/* Phone top bar */}
       <header className="sticky top-0 z-30 flex h-16 items-center justify-between bg-paper/90 px-4 backdrop-blur-lg lg:hidden">
         <Link to="/admin" className="flex items-center gap-2">
-          <span className="font-display text-lg font-extrabold tracking-[0.22em]">VELORA</span>
+          <span className="font-display text-lg font-normal tracking-[0.22em]">VELORA</span>
           <span className="pill bg-ink text-brass">Admin</span>
         </Link>
         <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brass text-[13px] font-bold">{initials}</span>
@@ -168,7 +168,7 @@ export function PageHead({ title, sub, children }) {
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
         {sub && <div className="mb-1 text-sm text-muted">{sub}</div>}
-        <h1 className="font-display text-[30px] font-extrabold tracking-[-0.02em] md:text-[40px]">{title}</h1>
+        <h1 className="font-display text-[30px] font-normal tracking-[-0.02em] md:text-[40px]">{title}</h1>
       </div>
       {children && <div className="flex flex-wrap gap-2">{children}</div>}
     </div>

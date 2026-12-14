@@ -17,7 +17,7 @@
   --color-brass: #C9A46A;
   --color-ok: #2F6B3F;
   --color-danger: #A3301F;
-  --font-display: "Syne", system-ui, sans-serif;
+  --font-display: "Bodoni Moda Variable", "Bodoni Moda", Georgia, serif;
   --font-sans: "Inter Tight", system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, monospace;
 }
@@ -33,7 +33,7 @@
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1360px] px-4 md:px-10; }
-  .display { @apply font-display font-extrabold uppercase tracking-[-0.02em]; }
+  .display { @apply font-display font-normal tracking-[-0.025em]; font-optical-sizing: auto; }
   .kicker { @apply text-[11px] font-semibold uppercase tracking-[0.16em]; }
   .num { @apply font-mono tracking-tight; }
   .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-7 text-sm font-semibold text-cream transition-colors hover:bg-accent disabled:bg-field disabled:text-body; }

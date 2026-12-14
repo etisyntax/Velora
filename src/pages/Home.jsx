@@ -93,7 +93,7 @@ export default function Home() {
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 via-black/25 to-transparent px-5 pb-8 pt-40 md:px-14 md:pb-14">
             <div className="text-cream">
               <span className="rise pill bg-brass text-ink" style={{ animationDelay: '200ms' }}>{hero.kicker}</span>
-              <h1 className="display rise mb-4 mt-4 max-w-4xl text-[60px] leading-[0.86] md:text-[clamp(96px,11vw,168px)]" style={{ animationDelay: '320ms' }}>
+              <h1 className="display rise mb-4 mt-4 max-w-4xl text-[56px] leading-[0.92] md:text-[clamp(88px,10vw,152px)]" style={{ animationDelay: '320ms' }}>
                 {hero.headline}
               </h1>
               <div className="flex flex-wrap items-end justify-between gap-6">
@@ -118,7 +118,7 @@ export default function Home() {
             </Link>
           ))}
           <Link to="/shop?sale=1" className="rise flex w-[74px] flex-none flex-col items-center gap-2" style={{ animationDelay: '240ms' }}>
-            <div className="flex h-[74px] w-[74px] items-center justify-center rounded-full bg-accent font-display text-[15px] font-extrabold text-cream">SALE</div>
+            <div className="flex h-[74px] w-[74px] items-center justify-center rounded-full bg-accent font-display text-[15px] font-normal text-cream">SALE</div>
             <span className="text-[13px] font-medium">Sale</span>
           </Link>
         </div>

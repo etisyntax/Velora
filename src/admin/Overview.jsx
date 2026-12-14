@@ -120,7 +120,7 @@ export default function Overview() {
       <div className="flex flex-wrap items-end justify-between gap-4 pt-2">
         <div>
           <div className="text-sm text-muted">{new Date().toLocaleDateString('en-NG', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
-          <h1 className="mt-1 font-display text-[30px] font-extrabold leading-tight tracking-[-0.02em] md:text-[40px]">{greeting()}{first ? `, ${first}` : ''}</h1>
+          <h1 className="mt-1 font-display text-[30px] font-normal leading-tight tracking-[-0.02em] md:text-[40px]">{greeting()}{first ? `, ${first}` : ''}</h1>
         </div>
         <div className="flex rounded-full bg-cream p-1" role="tablist" aria-label="Period">
           {PERIODS.map((p) => (
@@ -196,7 +196,7 @@ export default function Overview() {
       <div className="mt-3 grid gap-3 xl:grid-cols-[1fr_340px]">
         <section className="rounded-3xl bg-cream p-5 md:p-6">
           <div className="mb-4 flex items-baseline justify-between">
-            <h2 className="font-display text-xl font-extrabold">Needs action</h2>
+            <h2 className="font-display text-xl font-normal">Needs action</h2>
             <Link to="/admin/orders" className="flex items-center gap-1 text-sm font-medium">All orders<Icon name="arrow" size={14} /></Link>
           </div>
           {s?.action.length ? (
@@ -223,7 +223,7 @@ export default function Overview() {
         </section>
         <section className="rounded-3xl bg-cream p-5 md:p-6">
           <div className="mb-4 flex items-baseline justify-between">
-            <h2 className="font-display text-xl font-extrabold">Running low</h2>
+            <h2 className="font-display text-xl font-normal">Running low</h2>
             {low.length > 0 && <span className="chip bg-[#F6E2DE] text-danger">{low.length}</span>}
           </div>
           {low.length === 0 ? (

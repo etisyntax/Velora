@@ -88,7 +88,7 @@ export default function Discounts() {
                   const [s, cls] = status(d)
                   return (
                     <tr key={d.id}>
-                      <th scope="row" className="font-display font-bold tracking-[0.08em]">{d.code}</th>
+                      <th scope="row" className="font-mono font-medium tracking-[0.06em]">{d.code}</th>
                       <td>{label(d)}</td>
                       <td>{Number(d.min_order) ? naira(d.min_order) : 'None'}</td>
                       <td>
@@ -112,7 +112,7 @@ export default function Discounts() {
 
         <form onSubmit={lock(create)} className="a-card flex flex-1 basis-80 flex-col gap-3.5">
           <h2 className="font-bold">Create a code</h2>
-          <label className="label">Code<input className="a-field font-display font-bold uppercase tracking-[0.08em]" required value={form.code} onChange={set('code')} placeholder="SUMMER15" /></label>
+          <label className="label">Code<input className="a-field font-mono font-medium uppercase tracking-[0.06em]" required value={form.code} onChange={set('code')} placeholder="SUMMER15" /></label>
           <div className="grid grid-cols-2 gap-3">
             <label className="label">Type
               <select className="a-field" value={form.type} onChange={set('type')}>
