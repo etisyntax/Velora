@@ -8,7 +8,7 @@ export default function SignIn() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const [mode, setMode] = useState('in')
-  const [form, setForm] = useState({ first: '', last: '', email: '', password: '' })
+  const [form, setForm] = useState({ first: '', last: '', email: '', password: '', confirm: '' })
   const [msg, setMsg] = useState(null)
   const [busy, setBusy] = useState(false)
   const [showPw, setShowPw] = useState(false)
@@ -28,6 +28,11 @@ export default function SignIn() {
     e.preventDefault()
     setBusy(true)
     setMsg(null)
+    if (up && form.password !== form.confirm) {
+      setMsg({ ok: false, text: 'The two passwords do not match.' })
+      setBusy(false)
+      return
+    }
     if (up) {
       const { data, error } = await auth.signUp(form.email, form.password, `${form.first} ${form.last}`.trim())
       if (error) setMsg({ ok: false, text: error.message })
@@ -44,6 +49,8 @@ export default function SignIn() {
     const { error } = await auth.resetPassword(form.email)
     setMsg(error ? { ok: false, text: error.message } : { ok: true, text: 'If that email has an account, a reset link is on its way.' })
   }
+
+  const mismatch = up && form.confirm.length > 0 && form.confirm !== form.password
 
   const tab = (on) => `h-11 flex-1 rounded-full text-[13px] font-semibold transition-colors ${on ? 'bg-ink text-cream' : 'text-muted'}`
 
@@ -81,6 +88,37 @@ export default function SignIn() {
               </button>
             </div>
           </label>
+          {up && (
+            <label className="label">
+              Confirm password
+              <div className="relative">
+                <input
+                  className={`field pr-20 font-normal ${mismatch ? 'border-danger' : ''}`}
+                  type={showPw ? 'text' : 'password'}
+                  required
+                  value={form.confirm}
+                  onChange={change('confirm')}
+                  autoComplete="new-password"
+                  placeholder="Type it again"
+                  aria-invalid={mismatch}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPw((v) => !v)}
+                  aria-label={showPw ? 'Hide passwords' : 'Show passwords'}
+                  aria-pressed={showPw}
+                  className="absolute inset-y-0 right-1.5 my-auto h-9 rounded-full px-3.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-muted transition-colors hover:bg-stone hover:text-ink"
+                >
+                  {showPw ? 'Hide' : 'Show'}
+                </button>
+              </div>
+              {form.confirm && (
+                <span className={`mt-1.5 block text-[13px] font-normal normal-case tracking-normal ${mismatch ? 'text-danger' : 'text-ok'}`}>
+                  {mismatch ? 'Passwords do not match yet' : 'Passwords match'}
+                </span>
+              )}
+            </label>
+          )}
           {!up && (
             <div className="text-right text-sm">
               <button type="button" onClick={forgot} className="underline">Forgot password?</button>
