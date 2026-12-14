@@ -85,7 +85,7 @@ export default function Home() {
         <div className="relative h-[72vh] min-h-[540px] overflow-hidden rounded-[28px] bg-[#2B2420] md:h-[calc(100vh-130px)] md:max-h-[880px] md:min-h-[620px] md:rounded-[36px]">
           <div className="slowzoom absolute inset-0">
             {hero.image ? (
-              <img src={hero.image} alt="" className="h-full w-full object-cover object-center md:object-[50%_12%]" />
+              <img src={hero.image} alt="" className="h-full w-full object-cover" />
             ) : (
               <div className="h-full w-full bg-[radial-gradient(120%_90%_at_75%_20%,#4A3D34_0%,#2B2420_55%,#1C1714_100%)]" />
             )}
