@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import useLock from '../lib/useLock'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 export default function SignIn() {
@@ -125,6 +125,13 @@ export default function SignIn() {
             </div>
           )}
           {msg && <p className={`text-sm font-semibold ${msg.ok ? 'text-ok' : 'text-accent'}`} role="status">{msg.text}</p>}
+          {up && (
+            <p className="text-[13px] leading-relaxed text-muted">
+              By creating an account you agree to our{' '}
+              <Link to="/terms" className="underline underline-offset-4 hover:text-ink">terms of sale</Link> and{' '}
+              <Link to="/privacy" className="underline underline-offset-4 hover:text-ink">privacy policy</Link>.
+            </p>
+          )}
           <button className="btn-accent mt-2 min-h-[52px]" disabled={busy}>{busy ? 'Please wait…' : up ? 'Create account' : 'Sign in'}</button>
         </form>
         <p className="mt-7 text-center text-[13px] text-muted">Signing in lets you track orders, save your wishlist and check out faster.</p>

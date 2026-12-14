@@ -185,8 +185,13 @@ function Footer() {
           <div className="flex flex-col gap-3">
             <span className="kicker text-[#8C8278]">Help</span>
             <Link to="/account" className="hover:text-brass">Track an order</Link>
-            <Link to="/account" className="hover:text-brass">Returns</Link>
+            <Link to="/delivery-returns" className="hover:text-brass">Delivery and returns</Link>
             <a href="mailto:hello@velora.ng" className="hover:text-brass">Contact us</a>
+          </div>
+          <div className="flex flex-col gap-3">
+            <span className="kicker text-[#8C8278]">Legal</span>
+            <Link to="/privacy" className="hover:text-brass">Privacy policy</Link>
+            <Link to="/terms" className="hover:text-brass">Terms of sale</Link>
           </div>
         </div>
       </div>
