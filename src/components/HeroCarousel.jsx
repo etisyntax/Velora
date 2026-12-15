@@ -5,13 +5,12 @@ import Icon from './Icon'
 const DURATION = 6500 // how long each slide stays, in milliseconds
 
 // Full-bleed homepage slideshow.
-// Story-style progress bars along the top (with labels on larger screens),
-// crossfading photos with a slow zoom, swipe on phones, arrows on laptops.
+// Crossfading photos with a slow zoom, swipe on phones, arrows on laptops.
 // It pauses while you hover, touch, or switch to another tab.
 export default function HeroCarousel({ slides }) {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [cycle, setCycle] = useState(0) // restarts the progress bar animation
+  const [cycle, setCycle] = useState(0) // restarts the timer after a manual change
   const touch = useRef(null)
   const count = slides.length
   const reduceMotion =
@@ -101,52 +100,6 @@ export default function HeroCarousel({ slides }) {
             </div>
           )
         })}
-
-        {/* Top shade so the progress bars stay readable on light photos */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/35 to-transparent" />
-
-        {/* Progress bars */}
-        {count > 1 && (
-          <div className="absolute inset-x-5 top-5 z-10 flex gap-2 md:inset-x-14 md:top-8 md:gap-4" role="tablist" aria-label="Choose a slide">
-            {slides.map((s, i) => (
-              <button
-                key={s.id}
-                type="button"
-                role="tab"
-                aria-selected={i === index}
-                aria-label={`Slide ${i + 1}: ${s.label}`}
-                onClick={() => go(i)}
-                className="group/bar flex-1 py-2 text-left"
-              >
-                <span className="block h-[2px] overflow-hidden rounded-full bg-cream/30">
-                  <span
-                    key={i === index ? `on-${cycle}` : 'off'}
-                    className="block h-full origin-left bg-cream"
-                    style={
-                      i < index
-                        ? { transform: 'scaleX(1)' }
-                        : i === index
-                          ? reduceMotion
-                            ? { transform: 'scaleX(1)' }
-                            : {
-                                animation: `heroBar ${DURATION}ms linear forwards`,
-                                animationPlayState: paused ? 'paused' : 'running',
-                              }
-                          : { transform: 'scaleX(0)' }
-                    }
-                  />
-                </span>
-                <span
-                  className={`mt-2.5 hidden text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors md:block ${
-                    i === index ? 'text-cream' : 'text-cream/55 group-hover/bar:text-cream/85'
-                  }`}
-                >
-                  {s.label}
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
 
         {/* Words */}
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent px-5 pb-8 pt-40 md:px-14 md:pb-14">

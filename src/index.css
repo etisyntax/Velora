@@ -90,8 +90,3 @@
   .rise, .slowzoom, .page, .marquee, .drawer, .drawer-left, .sheet { animation: none; }
 }
 
-/* Homepage slideshow progress bar */
-@keyframes heroBar {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
