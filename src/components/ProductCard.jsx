@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useWishlist } from '../context/WishlistContext'
 import { colourList, naira, totalStock } from '../lib/store'
@@ -6,7 +7,9 @@ import Reveal from './Reveal'
 
 // Shown where a photo has not been uploaded yet
 export function ImageSlot({ src, alt, label = 'Photo', className = '', dark = false }) {
-  if (src) return <img src={src} alt={alt} loading="lazy" className={`h-full w-full object-cover ${className}`} />
+  const [failed, setFailed] = useState(false)
+  if (src && !failed)
+    return <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} className={`h-full w-full object-cover ${className}`} />
   return (
     <div
       className={`flex h-full w-full items-center justify-center text-[10px] uppercase tracking-[0.16em] ${dark ? 'bg-[#2B2420] text-[#7E746A]' : 'bg-stone text-[#9A9086]'} ${className}`}

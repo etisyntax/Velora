@@ -26,8 +26,8 @@ No real money moves. After payment you land on the order page, and the order sho
 
 **Storefront**
 - Homepage with campaign banner, category tiles, new arrivals, featured pieces and a promo strip, all managed from the admin
-- 30 products across outerwear, knitwear, shirts, trousers, dresses, footwear and accessories
-- Catalogue with filters for category, gender, size, colour, stock and sale, plus sorting
+- 135 products across outerwear, knitwear, shirts and tops, trousers, dresses, footwear and accessories
+- Catalogue arranged by department, with tabs and counts, plus filters for size, colour, stock and sale, and sorting
 - Product pages with a gallery, colour and size selection, and live stock for every variant
 - Sold out sizes can't be selected, and the bag never holds more than the stock available
 - Bag drawer with a progress bar towards free delivery, live stock refresh and promo codes
@@ -88,7 +88,7 @@ src/
   context/      Auth, bag and wishlist state
   lib/          Supabase client, Paystack helper, data helpers, double tap guard
 supabase/
-  001 to 007    Database setup scripts, run in order in the Supabase SQL editor
+  001 to 008    Database setup scripts, run in order in the Supabase SQL editor
   functions/    verify-payment Edge Function
 api/
   keepalive.js  Daily ping that keeps the Supabase project awake
