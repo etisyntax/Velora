@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import useLock from '../lib/useLock'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import Icon from '../components/Icon'
 
 export default function SignIn() {
   const auth = useAuth()
@@ -28,6 +29,11 @@ export default function SignIn() {
     e.preventDefault()
     setBusy(true)
     setMsg(null)
+    if (up && !strong) {
+      setMsg({ ok: false, text: 'Please choose a stronger password. It needs every item on the list.' })
+      setBusy(false)
+      return
+    }
     if (up && form.password !== form.confirm) {
       setMsg({ ok: false, text: 'The two passwords do not match.' })
       setBusy(false)
@@ -51,6 +57,19 @@ export default function SignIn() {
   }
 
   const mismatch = up && form.confirm.length > 0 && form.confirm !== form.password
+
+  // Password rules for new accounts
+  const rules = [
+    { label: '8 or more characters', ok: form.password.length >= 8 },
+    { label: 'An uppercase letter', ok: /[A-Z]/.test(form.password) },
+    { label: 'A lowercase letter', ok: /[a-z]/.test(form.password) },
+    { label: 'A number', ok: /[0-9]/.test(form.password) },
+    { label: 'A special character', ok: /[^A-Za-z0-9]/.test(form.password) },
+  ]
+  const passed = rules.filter((r) => r.ok).length
+  const strong = passed === rules.length
+  const strength = !form.password ? '' : passed <= 2 ? 'Weak' : passed <= 4 ? 'Almost there' : 'Strong'
+  const barColour = passed <= 2 ? 'bg-danger' : passed <= 4 ? 'bg-brass' : 'bg-ok'
 
   const tab = (on) => `h-11 flex-1 rounded-full text-[13px] font-semibold transition-colors ${on ? 'bg-ink text-cream' : 'text-muted'}`
 
@@ -76,7 +95,16 @@ export default function SignIn() {
           <label className="label">
             Password
             <div className="relative">
-              <input className="field pr-20 font-normal" type={showPw ? 'text' : 'password'} required minLength={8} value={form.password} onChange={change('password')} autoComplete={up ? 'new-password' : 'current-password'} placeholder="At least 8 characters" />
+              <input
+                className="field pr-20 font-normal"
+                type={showPw ? 'text' : 'password'}
+                required
+                value={form.password}
+                onChange={change('password')}
+                autoComplete={up ? 'new-password' : 'current-password'}
+                placeholder={up ? 'Create a strong password' : 'Your password'}
+                aria-describedby={up ? 'pw-rules' : undefined}
+              />
               <button
                 type="button"
                 onClick={() => setShowPw((v) => !v)}
@@ -87,6 +115,29 @@ export default function SignIn() {
                 {showPw ? 'Hide' : 'Show'}
               </button>
             </div>
+            {up && (
+              <div id="pw-rules" className="mt-3 font-normal normal-case tracking-normal" aria-live="polite">
+                <div className="flex items-center gap-3">
+                  <div className="flex flex-1 gap-1.5" aria-hidden="true">
+                    {rules.map((r, i) => (
+                      <span key={r.label} className={`h-1 flex-1 rounded-full transition-colors duration-300 ${i < passed ? barColour : 'bg-line'}`} />
+                    ))}
+                  </div>
+                  <span className={`w-24 text-right text-[12px] font-semibold ${passed <= 2 ? 'text-danger' : passed <= 4 ? 'text-muted' : 'text-ok'}`}>{strength}</span>
+                </div>
+                <ul className="mt-3 grid grid-cols-1 gap-x-4 gap-y-1.5 text-[13px] sm:grid-cols-2">
+                  {rules.map((r) => (
+                    <li key={r.label} className={`flex items-center gap-2 transition-colors ${r.ok ? 'text-ok' : 'text-muted'}`}>
+                      <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border transition-colors ${r.ok ? 'border-ok bg-ok text-cream' : 'border-field'}`}>
+                        {r.ok && <Icon name="check" size={10} />}
+                      </span>
+                      {r.label}
+                      <span className="sr-only">{r.ok ? ', done' : ', not yet'}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </label>
           {up && (
             <label className="label">
