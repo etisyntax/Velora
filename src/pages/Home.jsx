@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
+import HeroCarousel from '../components/HeroCarousel'
 import ProductCard, { CardSkeleton, ImageSlot } from '../components/ProductCard'
 import Reveal from '../components/Reveal'
 import { fetchProducts, fetchSetting } from '../lib/api'
@@ -54,14 +55,14 @@ function PromoCard({ promo }) {
 
 export default function Home() {
   const [products, setProducts] = useState(null)
-  const [banner, setBanner] = useState(null)
+  const [banners, setBanners] = useState([])
   const [promo, setPromo] = useState(null)
 
   useEffect(() => {
     fetchProducts().then(setProducts).catch(() => setProducts([]))
     fetchSetting('promo_strip').then(setPromo)
     // Row Level Security only returns banners that are published and in date
-    supabase.from('banners').select('*').order('sort_order').limit(1).then(({ data }) => setBanner(data?.[0] || null))
+    supabase.from('banners').select('*').order('sort_order').limit(5).then(({ data }) => setBanners(data || []))
   }, [])
 
   const all = products || []
@@ -69,44 +70,69 @@ export default function Home() {
   const newList = newIn.length ? newIn : all.slice(0, 8)
   const featured = all.filter((p) => p.is_featured).slice(0, 4)
 
-  const hero = {
-    kicker: banner?.kicker || 'Winter 26',
-    headline: banner?.headline || 'Quiet Hours',
-    subtext: banner?.subtext || 'Heavy knits, soft tailoring and leather that softens with you. Built for long days and later nights.',
-    button: banner?.button_text || 'Shop the collection',
-    link: banner?.button_link || '/shop',
-    image: banner?.image_url || STOCK.hero,
-  }
+  // Slides added in the admin come first. The built in ones fill the rest,
+  // so the slideshow always has five.
+  const fromAdmin = banners.map((b) => ({
+    id: `banner-${b.id}`,
+    label: b.kicker || 'Featured',
+    headline: b.headline,
+    subtext: b.subtext,
+    button: b.button_text || 'Shop now',
+    link: b.button_link || '/shop',
+    image: b.image_url,
+  }))
+  const builtIn = [
+    {
+      id: 'winter',
+      label: 'Winter 26',
+      headline: 'Quiet Hours',
+      subtext: 'Heavy knits, soft tailoring and leather that softens with you. Built for long days and later nights.',
+      button: 'Shop the collection',
+      link: '/shop',
+      image: STOCK.hero,
+    },
+    {
+      id: 'women',
+      label: 'Women',
+      headline: 'The women’s edit',
+      subtext: 'Fluid dresses, sharp coats and the knits you will live in all season.',
+      button: 'Shop women',
+      link: '/shop?gender=women',
+      image: STOCK.heroSlides.women,
+    },
+    {
+      id: 'men',
+      label: 'Men',
+      headline: 'Tailoring, softened',
+      subtext: 'Unlined jackets, heavy oxford shirts and trousers that move with you.',
+      button: 'Shop men',
+      link: '/shop?gender=men',
+      image: STOCK.heroSlides.men,
+    },
+    {
+      id: 'evening',
+      label: 'After dark',
+      headline: 'After dark',
+      subtext: 'Satin, slip dresses and the pieces made for the big nights out.',
+      button: 'Shop dresses',
+      link: '/shop?category=dresses',
+      image: STOCK.heroSlides.evening,
+    },
+    {
+      id: 'footwear',
+      label: 'Footwear',
+      headline: 'Finish the look',
+      subtext: 'Leather boots, loafers and bags, built to last and made to be worn in.',
+      button: 'Shop footwear',
+      link: '/shop?category=footwear',
+      image: STOCK.heroSlides.footwear,
+    },
+  ]
+  const slides = [...fromAdmin, ...builtIn.slice(fromAdmin.length ? 1 : 0)].slice(0, 5)
 
   return (
     <>
-      {/* Hero */}
-      <section className="px-3 pt-1 md:px-6">
-        <div className="relative h-[72vh] min-h-[540px] overflow-hidden rounded-[28px] bg-[#2B2420] md:h-[calc(100vh-130px)] md:max-h-[880px] md:min-h-[620px] md:rounded-[36px]">
-          <div className="slowzoom absolute inset-0">
-            {hero.image ? (
-              <img src={hero.image} alt="" className="h-full w-full object-cover" />
-            ) : (
-              <div className="h-full w-full bg-[radial-gradient(120%_90%_at_75%_20%,#4A3D34_0%,#2B2420_55%,#1C1714_100%)]" />
-            )}
-          </div>
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 via-black/25 to-transparent px-5 pb-8 pt-40 md:px-14 md:pb-14">
-            <div className="text-cream">
-              <span className="rise pill bg-brass text-ink" style={{ animationDelay: '200ms' }}>{hero.kicker}</span>
-              <h1 className="display rise mb-4 mt-4 max-w-4xl text-[56px] leading-[0.92] md:text-[clamp(88px,10vw,152px)]" style={{ animationDelay: '320ms' }}>
-                {hero.headline}
-              </h1>
-              <div className="flex flex-wrap items-end justify-between gap-6">
-                <p className="rise max-w-sm text-[15px] leading-relaxed text-[#E9E1D4] md:text-[17px]" style={{ animationDelay: '460ms' }}>{hero.subtext}</p>
-                <div className="rise flex flex-wrap gap-2.5" style={{ animationDelay: '600ms' }}>
-                  <Link to={hero.link} className="btn bg-cream text-ink hover:bg-brass hover:text-ink">{hero.button}<Icon name="arrow" size={16} /></Link>
-                  <Link to="/shop?new=1" className="btn-ghost border-cream/60 text-cream hover:bg-cream hover:text-ink">New in</Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroCarousel slides={slides} />
 
       {/* Categories: bubbles on phones, tall tiles on larger screens */}
       <section className="pt-8 md:hidden">
